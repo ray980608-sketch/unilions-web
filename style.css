@@ -5,13 +5,6 @@ html {
     scroll-behavior: smooth; /* 讓按鈕點擊後有絲滑滾動效果 */
 }
 
-body {
-    background-color: #f5f5f5;
-    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
-    margin: 0;
-    display: block; 
-}
-
 /* ========================================= */
 /* 1. 導覽列 (Navbar) - 所有頁面共用        */
 /* ========================================= */
@@ -19,7 +12,6 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
     background-color: #000;
     padding: 10px 50px;
     display: flex;
@@ -27,7 +19,6 @@ body {
     align-items: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.3);
     z-index: 1000;
-    box-sizing: border-box;
 }
 
 .logo {
@@ -143,9 +134,9 @@ body {
     letter-spacing: 1px;
     border-left: 8px solid #ff6600;
     line-height: 1;
-    
+
     /* 修正錨點定位被導覽列擋住的問題 */
-    scroll-margin-top: 120px; 
+    scroll-margin-top: 120px;
 }
 
 /* 列表容器 */
@@ -256,132 +247,6 @@ div.roster-card:hover .number {
 }
 
 /* ========================================= */
-/* 3. 陳傑憲個人頁 (chen.html) 專用樣式     */
-/* ========================================= */
-.player-card {
-    background-color: white;
-    width: 850px;
-    margin: 120px auto 50px auto; 
-    border-radius: 30px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    display: flex;
-    align-items: stretch;
-    padding: 50px;
-    gap: 50px;
-}
-
-.card-left {
-    flex: 1;
-    text-align: center;
-    border-right: 2px solid #ddd;
-    padding-right: 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.player-photo {
-    width: 300px;
-    margin-bottom: 15px;
-}
-
-.card-left h2 {
-    font-size: 40px;
-    margin: 0;
-    color: #000;
-    font-weight: 900;
-    line-height: 1.2;
-}
-
-.slogan {
-    color: #444;
-    font-size: 14px;
-    margin: 20px 0;
-}
-
-.card-left button {
-    background-color: #333;
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    border-radius: 50px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    width: 100%;
-    max-width: 200px;
-}
-
-.card-left button:hover {
-    background-color: #000;
-}
-
-.card-right {
-    flex: 1.3;
-}
-
-.card-right h3 {
-    font-size: 22px;
-    color: #000;
-    border-bottom: 4px solid #ff6600;
-    display: inline-block;
-    padding-bottom: 8px;
-    margin-bottom: 25px;
-    margin-top: 30px;
-    width: fit-content;
-}
-
-.card-right h3:first-child {
-    margin-top: 0;
-}
-
-.info-table {
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-.info-table th {
-    text-align: justify;
-    text-align-last: justify;
-    width: 70px;
-    color: #888;
-    padding: 8px 20px 8px 0;
-}
-
-.info-table td {
-    font-weight: 600;
-    color: #000;
-}
-
-.stats {
-    background-color: #fcfcfc;
-    border-radius: 20px;
-    padding: 20px 30px;
-    display: flex;
-    justify-content: space-between;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
-}
-
-.stat-item {
-    text-align: left;
-}
-
-.stat-item .label {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 5px;
-    display: block;
-}
-
-.stat-item .value {
-    font-size: 22px;
-    color: #222;
-    font-weight: 900;
-    font-family: Arial, sans-serif;
-}
-
-/* ========================================= */
 /* 4. 首頁 (index.html) 專用樣式            */
 /* ========================================= */
 .hero-banner {
@@ -442,8 +307,6 @@ div.roster-card:hover .number {
     border: none;
     padding: 12px 40px;
     font-size: 18px;
-    border-radius: 4px;
-    font-weight: bold;
     cursor: pointer;
 }
 
@@ -453,20 +316,6 @@ div.roster-card:hover .number {
     padding: 0 40px;
 }
 
-.section-title {
-    font-size: 32px;
-    color: #000;
-    margin-bottom: 40px;
-    font-weight: 900;
-    border-left: 6px solid #ff6600;
-    padding-left: 15px;
-}
-
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
-}
 @media (max-width: 768px) {
     /* 1. 修正 Banner：高度縮減並讓內容對齊底部 */
     .hero-banner {
@@ -505,63 +354,20 @@ div.roster-card:hover .number {
     }
 }
 
-/* === 新聞卡片樣式 === */
-.news-card {
-    background: white;
-    
-    /* 👇 修改 1：原本是 transparent (透明)，改成 #e0e0e0 (淺灰色) */
-    /* 這樣平常就看得到框框了 */
-    border: 2px solid #e0e0e0; 
-    
-    /* 👇 修改 2：圓角設定，數字越大越圓，原本是 10px，我們改成 20px */
-    border-radius: 20px; 
-    
-    /* 保持原本的設定 */
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    width: 400px;
-    overflow: hidden;
-    text-align: left;
-    
-    /* 動畫設定 */
-    transition: all 0.3s ease;
-    box-sizing: border-box; /* 確保邊框不會把卡片撐大 */
-}
-
 /* === 滑鼠移上去的互動 === */
 .news-card:hover {
     /* 👇 滑鼠移上去時，淺灰框變成「猛獅橘」！ */
-    border-color: #ff6600; 
-    
+    border-color: #ff6600;
+
     /* 稍微放大 + 浮起來 */
     transform: scale(1.05) translateY(-10px);
-    
+
     /* 陰影加深 */
     box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    
+
     /* 確保蓋在別張卡片上面 */
     z-index: 2;
     cursor: pointer;
-}
-
-.news-card {
-    /* 這裡省略其他設定... */
-    
-    /* 👇 這一行非常重要！它是控制動畫速度的 */
-    /* all 0.3s ease = 所有變化都在 0.3 秒內滑順完成 */
-    transition: all 0.3s ease; 
-}
-
-.news-card {
-    /* ... 這裡保留原本的寬度、陰影等設定 ... */
-    
-    /* 👇 加入這行：先給它一個 3px 的透明邊框佔位子 */
-    border: 3px solid transparent; 
-    
-    /* 確保邊框算在寬度內，不會把排版擠壞 */
-    box-sizing: border-box; 
-    
-    /* 動畫設定記得要保留喔 */
-    transition: all 0.3s ease;
 }
 
 .news-card-content {
@@ -616,25 +422,18 @@ div.roster-card:hover .number {
 }
 
 /* 2. 把動畫套用到按鈕上 */
-.cta-button {
-    /* 讓它執行上面的動畫，2秒一次，無限循環 */
-    animation: heartbeat 0.5s infinite; 
-    
-    /* 讓按鈕本身圓潤一點，比較現代 */
-    border-radius: 50px; 
-    transition: all 0.3s ease; /* 讓其他變色效果也滑順 */
-}
+
 .cta-button {
     /* 👇 加入這一行，底線就會消失！ */
     text-decoration: none;
-    
+
     /* 原本的動畫設定保留 */
-    animation: heartbeat 1s infinite; 
-    border-radius: 50px; 
+    animation: heartbeat 1s infinite;
+    border-radius: 50px;
     transition: all 0.3s ease;
-    
+
     /* 建議順便加這行，讓字體變成粗體，看起來更有份量 */
-    font-weight: bold; 
+    font-weight: bold;
 }
 
 /* 3. 滑鼠移上去的時候 (Hover) */
@@ -649,56 +448,6 @@ div.roster-card:hover .number {
 /* 4. 滑鼠按下去的時候 (Click) */
 .cta-button:active {
     transform: scale(0.95); /* 稍微縮下去，有按壓感 */
-}
-/* === 歷史沿革 (統一對齊版) === */
-
-/* 1. 設定大箱子 (讓標題跟內容共用這個寬度) */
-.history-wrapper {
-    max-width: 800px;        /* 限制寬度 */
-    margin: 0 auto 50px auto;/* 置中 */
-    padding: 0 20px;         /* 手機版左右留白 */
-    text-align: left;        /* 全部文字靠左對齊 */
-}
-
-/* 2. 修改標題樣式 (配合對齊) */
-.history-wrapper .category-title {
-    margin-top: 40px;        /* 標題上方留點空隙 */
-    margin-bottom: 15px;     /* 標題與內容的距離 */
-    padding-left: 0;         /* 確保左邊沒有多餘的留白 */
-    border-left: 5px solid #ff6600; /* (選用) 左邊加一條橘線裝飾 */
-    padding-left: 15px;      /* 如果有橘線，文字要縮進去一點才好看 */
-    font-size: 1.5rem;
-    color: #333;
-}
-
-/* 3. 修改內容樣式 (乖乖跟隨標題) */
-.history-wrapper .history-content {
-    /* ❌ 原本有設定 margin 和 width，現在全部拿掉，讓它跟隨大箱子 */
-    margin: 0;
-    padding: 0;
-}
-
-/* 4. 段落微調 */
-.history-content p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #333;
-    margin-bottom: 15px;
-    padding-left: 20px; /* 💡關鍵：讓文字稍微縮排，對齊標題文字的起始點 */
-}
-
-.history-content strong {
-    color: #ff6600;
-    margin-right: 8px;
-}
-/* ========================================= */
-/* 📊 戰績表樣式 (Standings) */
-/* ========================================= */
-
-.standings-section {
-    padding: 40px 20px;
-    background-color: white;
-    text-align: center;
 }
 
 /* 表格容器 */
@@ -792,15 +541,8 @@ div.roster-card:hover .number {
 
 /* 1. 設定標題文字本體 */
 .section-title {
-    position: relative;       /* 關鍵：讓橘色線以這個標題為基準定位 */
-    display: inline-block;    /* 關鍵：讓標題方塊縮到跟文字一樣寬，線才會貼著字 */
     padding-left: 25px;       /* 在左邊留一點空間給橘色線，不要黏在一起 */
-    margin-bottom: 30px;      /* 跟下面的表格保持距離 */
-    
-    font-size: 2rem;          /* 字體大小 */
     font-weight: bold;        /* 粗體 */
-    color: #333;              /* 深黑色字 */
-    text-transform: uppercase;/* 英文強制大寫 (STANDING) */
 }
 
 /* 2. 畫出那條橘色的線 (使用偽元素 ::before) */
@@ -809,18 +551,13 @@ div.roster-card:hover .number {
     left: 0;                  /* 貼在標題方塊的最左邊 */
     top: 50%;                 /* 垂直定位在中間 */
     transform: translateY(-50%); /* 修正垂直置中，讓它精準對齊中線 */
-    
+
     width: 6px;               /* 線的寬度 (粗細) */
     height: 70%;              /* 線的高度 (比文字稍微矮一點點比較有質感) */
     background-color: #ff6600; /* 猛獅橘！ */
     border-radius: 3px;       /* 線的兩端稍微圓圓的 */
 }
 
-/* 3. 確保父容器讓標題置中 (補充檢查) */
-.standings-section {
-    text-align: center; /* 確保整個標題在畫面中間 */
-    /* ... 其他原本的設定保留 ... */
-}
 /* ========================================= */
 /* ⚾️ 球員個人頁面 (完整全配版 CSS) */
 /* ========================================= */
@@ -970,26 +707,8 @@ div.roster-card:hover .number {
     transform: translateY(-3px);
 }
 
-/* 返回按鈕 */
-.back-btn {
-    color: #888;
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: 0.3s;
-}
-
-.back-btn:hover {
-    color: #333;
-    text-decoration: underline;
-}
-
 /* 7. 手機版響應式 (螢幕變小就變直排) */
 @media (max-width: 768px) {
-    .player-profile-container {
-        flex-direction: column;
-        padding: 20px;
-        gap: 30px;
-    }
     .main-photo {
         max-width: 100%;
     }
@@ -1060,37 +779,8 @@ div.roster-card:hover .number {
     padding-bottom: 60px;
 }
 
-.ug-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* 自動排版 */
-    gap: 30px;
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
 .ug-card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    transition: 0.3s;
     text-align: center;
-}
-
-.ug-card:hover {
-    transform: translateY(-10px);
-}
-
-.ug-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.ug-card h3 {
-    margin: 10px 0;
-    color: #ff6600;
 }
 
 /* 影片區 (RWD 神奇語法) */
@@ -1161,7 +851,6 @@ div.roster-card:hover .number {
 
 /* 2. 手機版專屬規則 (螢幕小於 768px 時生效) */
 @media (max-width: 768px) {
-
     /* --- A. 導覽列與漢堡 (強制顯示) --- */
     .navbar {
         display: flex !important;
@@ -1172,30 +861,13 @@ div.roster-card:hover .number {
         height: 70px;
     }
     /* --- E. 💃 Uni-Girls 手機版最終強制修復 (貼在 @media 裡面) --- */
-    .ug-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important; /* 強制兩欄 */
-        gap: 15px !important;
-        padding: 0 20px !important;
-    }
 
-    .ug-card img {
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 3 / 4 !important;      /* 鎖定 3:4 比例 */
-        object-fit: cover !important;        /* 填滿格子 */
-        object-position: top center !important; /* 臉絕對不能切到 */
-        border-radius: 10px 10px 0 0 !important;
-    }
-    
     .ug-card h3 {
         color: #ff6600 !important; /* 強制橘色 */
-        text-decoration: none !important; /* 去除底線 */
-        border: none !important;
     }
-    
+
     .logo img { height: 40px; width: auto; }
-    
+
     .hamburger { display: flex !important; } /* 漢堡出來！ */
 
     /* --- B. 滑動選單 --- */
@@ -1226,7 +898,7 @@ div.roster-card:hover .number {
     #menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
 
     /* --- C. 📸 照片裁切修復專區 (重點！) --- */
-    
+
     /* 1. 個人頁 (陳傑憲) */
     .profile-left {
         position: static !important; /* 解除固定 */
@@ -1243,12 +915,10 @@ div.roster-card:hover .number {
         display: block;
         margin-top: 20px; /*讓照片離卡片頂部有一點距離，看起來比較不壓迫*/
     }
-    
+
     /* 2. 戰隊列表頁 (林佳緯) */
     .roster-card .card-image {
         height: auto !important; /* 卡片高度自動 */
-        min-height: 200px;
-        padding: 10px;
     }
     .roster-card .card-image img {
         width: 100% !important;
@@ -1260,45 +930,13 @@ div.roster-card:hover .number {
     .player-profile-container { flex-direction: column; padding: 20px; gap: 30px; }
     .hero-content h1 { font-size: 3rem; }
     .table-container {
-        display: block !important;
-        width: 100% !important;
-        overflow-x: scroll !important; /* 戰績表滑動 */
         padding-bottom: 10px;
     }
-    .standings-table { min-width: 600px !important; }
+
     .news-card { width: 100% !important; margin: 0 auto; }
-    .news-grid { grid-template-columns: 1fr; }
 
-} /* ⬅️ 這是整個 @media 的結束括號，一定要有！ */
-
-/* ========================================= */
-/* 📸 個人頁面專屬 IG 按鈕 (大顆版) */
-/* ========================================= */
-.ig-btn-large {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    color: white;
-    padding: 12px 30px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
-    box-shadow: 0 5px 15px rgba(220, 39, 67, 0.3);
-    transition: all 0.3s ease;
 }
 
-.ig-btn-large img {
-    width: 24px;
-    height: 24px;
-    filter: brightness(0) invert(1); /* 把 IG icon 變成白色 */
-}
-
-.ig-btn-large:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(220, 39, 67, 0.5);
-}
 /* 讓變成連結的卡片保持原本樣式 */
 .leader-card {
     text-decoration: none; /* 去除底線 */
@@ -1340,10 +978,10 @@ a.leader-card {
     font-weight: bold;   /* (建議) 加粗一點 */
 }
 /* === 📸 左側照片區 (改名避免衝突) === */
-        
+
         /* 原本叫 .card-image，請改成 .magazine-image */
         .magazine-image {
-            flex: 1; 
+            flex: 1;
             background-color: #333;
             overflow: hidden;
         }
@@ -1352,14 +990,14 @@ a.leader-card {
         .magazine-image img {
             width: 100%;
             height: 100%;
-            object-fit: cover; 
-            object-position: top center; 
+            object-fit: cover;
+            object-position: top center;
             transition: transform 0.6s ease;
         }
 
         /* 滑鼠移上去的特效也要改 */
         .profile-card:hover .magazine-image img {
-            transform: scale(1.08); 
+            transform: scale(1.08);
         }
         /* 找到這一段，加入 flex: 1; */
 
@@ -1371,7 +1009,7 @@ a.leader-card {
 .ug-grid {
     display: grid !important;
     /* 電腦版顯示 4 欄 (如果螢幕夠寬) */
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
     gap: 30px !important;
     max-width: 1000px !important;
     margin: 40px auto !important;
@@ -1381,11 +1019,6 @@ a.leader-card {
 
 /* 2. 手機版強制變成 2 欄 */
 @media (max-width: 768px) {
-    .ug-grid {
-        grid-template-columns: repeat(2, 1fr) !important; /* 強制兩欄 */
-        padding: 0 20px !important; /* 手機版留白小一點 */
-        gap: 15px !important;
-    }
     /* --- E. 💃 Uni-Girls 手機版最終修復 --- */
     /* 1. 強制卡片變回兩欄網格 */
     .ug-grid {
@@ -1399,12 +1032,12 @@ a.leader-card {
     .ug-card img {
         width: 100% !important;
         height: auto !important;
-        
+
         /* 👇 這裡是最關鍵的魔法 */
         aspect-ratio: 3 / 4 !important;      /* 鎖定長方形比例 */
         object-fit: cover !important;        /* 填滿格子，不要留白 */
         object-position: top center !important; /* 臉絕對不能切到 */
-        
+
         border-radius: 10px 10px 0 0 !important;
         display: block !important;
     }
@@ -1436,21 +1069,14 @@ a.leader-card {
 
 /* 4. 圖片設定 */
 .ug-card img {
-    width: 100% !important;
-    aspect-ratio: 3 / 4 !important;   /* 強制長方形比例，大家會一樣高 */
-    object-fit: cover !important;
     display: block !important;
 }
 
 /* 5. 名字設定 (去除底線 + 橘色字) */
 .ug-card h3 {
     margin: 15px 0 !important;
-    color: #ff6600 !important;        /* 猛獅橘 */
     font-size: 1.2rem !important;
     font-weight: bold !important;
-    text-decoration: none !important; /* ❌ 再次確認殺掉底線 */
-    border-bottom: none !important;   /* ❌ 殺掉任何橘色邊框線 */
-    display: block !important;
     text-align: center !important;
 }
 /* ========================================= */
@@ -1463,17 +1089,17 @@ a.leader-card {
     /* 2. 設定一個標準的長方形比例 (3:4) */
     /* 這樣每一張卡片都會一樣高，不會參差不齊 */
     aspect-ratio: 3 / 4 !important;
-    
+
     /* 覆蓋掉原本的 200px，讓它自由依照比例縮放 */
-    height: auto !important; 
+    height: auto !important;
 
     /* 3. 填滿格子，但多餘的切掉 */
     object-fit: cover !important;
-    
+
     /* 🌟 4. 關鍵魔法！對齊「上方」 */
     /* 這樣頭絕對不會被切掉，只會切到身體下方 */
     object-position: top center !important;
-    
+
     /* 稍微加個圓角讓上面不要太銳利 */
     border-radius: 15px 15px 0 0 !important;
 }
@@ -1483,7 +1109,7 @@ a.leader-card {
 
 /* 1. 針對外層的連結卡片 (a標籤) */
 a.ug-card {
-    text-decoration: none; /* 去除底線 */ 
+    text-decoration: none; /* 去除底線 */
     border: none !important;          /* ❌ 絕對不准有邊框 */
     outline: none !important;         /* ❌ 絕對不准有外框 */
     display: block !important;        /* 保持塊狀 */
@@ -1499,8 +1125,8 @@ a.ug-card {
 }
 
 /* 3. 針對滑鼠移上去的時候 (Hover) */
-a.ug-card:hover, 
-a.ug-card:active, 
+a.ug-card:hover,
+a.ug-card:active,
 a.ug-card:visited {
     text-decoration: none !important; /* ❌ 任何狀態下都不准出現線 */
     color: inherit !important;
@@ -1512,7 +1138,7 @@ a.ug-card:visited {
     .roster-container {
         display: grid !important;
         /* 👇 關鍵指令：強制分成兩欄 (1fr 1fr) */
-        grid-template-columns: repeat(2, 1fr) !important; 
+        grid-template-columns: repeat(2, 1fr) !important;
         gap: 15px !important;       /* 間距改小一點，不然會太擠 */
         padding: 0 10px !important; /* 左右留白也縮小 */
     }
@@ -1522,7 +1148,7 @@ a.ug-card:visited {
         font-size: 1.2rem !important; /* 名字改小 (原本很大) */
         margin: 5px 0 !important;
     }
-    
+
     .roster-card .number {
         font-size: 2.5rem !important; /* 背號改小 */
         margin-top: 5px !important;
@@ -1532,7 +1158,7 @@ a.ug-card:visited {
         min-height: 120px !important; /* 圖片高度縮小，避免卡片變成長條形 */
         padding: 5px !important;
     }
-    
+
     .card-info {
         padding: 10px !important; /* 資訊區的留白也縮小 */
     }
@@ -1564,13 +1190,6 @@ a.ug-card:visited {
     border: 1px solid #eee;
 }
 
-.schedule-info {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-}
-
 .info-box h3 {
     color: #ff6600;
     border-bottom: 2px solid #ff6600;
@@ -1590,122 +1209,6 @@ a.ug-card:visited {
     color: #333;
 }
 
-.action-bar {
-    margin-top: 30px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.download-btn {
-    background-color: #ff6600;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.download-btn:hover {
-    background-color: #e65c00;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
-}
-
-.back-link {
-    color: #888;
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-.back-link:hover {
-    color: #333;
-    text-decoration: underline;
-}
-
-.news-footer {
-    text-align: center;
-    padding: 40px;
-    color: #aaa;
-    font-size: 0.8rem;
-}
-
-/* 手機版微調 */
-@media (max-width: 768px) {
-    .action-bar {
-        flex-direction: column;
-        text-align: center;
-    }
-    .download-btn {
-        width: 100%;
-    }
-}
-.schedule-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin: 30px 0;
-    padding: 0 20px;
-}
-
-.tab-btn {
-    padding: 12px 25px;
-    border: 2px solid #ddd;
-    background-color: white;
-    color: #333;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* 當按鈕被選中時的橘色樣式 */
-.tab-btn.active {
-    background-color: #ff6600;
-    color: white;
-    border-color: #ff6600;
-    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
-}
-
-.tab-btn:hover:not(.active) {
-    border-color: #ff6600;
-    color: #ff6600;
-}
-
-/* 內容切換控制 */
-.schedule-content {
-    display: none; /* 預設隱藏 */
-}
-
-.schedule-content.active {
-    display: block; /* 被選中時顯示 */
-}
-
-/* 暫位區塊樣式 */
-.placeholder-box {
-    text-align: center;
-    padding: 100px 20px;
-    background: #fff;
-    border: 2px dashed #ddd;
-    border-radius: 15px;
-    color: #888;
-}
-
-/* 手機版適應 */
-@media (max-width: 768px) {
-    .schedule-tabs {
-        flex-direction: row;
-        gap: 8px;
-    }
-    .tab-btn {
-        padding: 10px 15px;
-        font-size: 0.9rem;
-        flex: 1; /* 平分空間 */
-    }
-    
-}
 /* ========================================= */
 /* 🦁 頁尾 (Footer) 專用樣式                */
 /* ========================================= */
@@ -1851,10 +1354,6 @@ a.ug-card:visited {
     padding: 0 20px;
 }
 
-.stadium-section {
-    margin-bottom: 80px;
-}
-
 /* 交通卡片排版 */
 .info-grid {
     display: grid;
@@ -1884,39 +1383,6 @@ a.ug-card:visited {
 
 .parking-table th { background-color: #f5f5f5; }
 
-/* 視線不良區卡片 */
-.obstructed-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-}
-
-.view-item {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-.view-item img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.view-item h3 { padding: 15px 15px 0 15px; margin: 0; }
-.view-item p { padding: 10px 15px 15px 15px; color: #666; font-size: 14px; }
-
-/* 地圖佔位符 */
-.placeholder-map {
-    height: 400px;
-    background: #eee;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 15px;
-    color: #888;
-}
 /* --- 🏟️ 地圖容器修正 --- */
 
 .map-wrapper {
@@ -1935,8 +1401,7 @@ a.ug-card:visited {
 
 /* 確保 stadium-section 不會誤套用其他的 grid 排版 */
 .stadium-section {
-    display: block !important; 
-    width: 100%;
+    display: block !important;
     margin-bottom: 60px;
 }
 @media (max-width: 768px) {
@@ -1948,114 +1413,8 @@ a.ug-card:visited {
         gap: 20px !important;                 /* 手機版間距稍微縮小 */
     }
 
-    /* 視線不良區也建議改為一欄一列，閱讀較順暢 */
-    .obstructed-grid {
-        grid-template-columns: 1fr !important;
     }
-}
-/* --- ✉️ 聯絡我們頁面專屬樣式 --- */
 
-.contact-hero {
-    height: 250px;
-    background: #000, url('images/questions.jpg')
-    color white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 60px;
-}
-
-.contact-wrapper {
-    max-width: 1100px;
-    margin: 60px auto;
-    padding: 0 20px;
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 50px;
-}
-
-/* 左側資訊卡 */
-.contact-info {
-    background: #f9f9f9;
-    padding: 40px;
-    border-radius: 20px;
-    border-left: 8px solid #ff6600;
-}
-
-.info-item {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.info-item .icon { font-size: 24px; }
-.info-item h4 { margin: 0; color: #ff6600; font-size: 16px; }
-.info-item p { margin: 5px 0 0 0; color: #333; font-weight: bold; }
-
-/* 右側表單 */
-.contact-form-container {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-.lions-form .form-group {
-    margin-bottom: 20px;
-}
-
-.lions-form label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-    color: #444;
-}
-
-.lions-form input, .lions-form select, .lions-form textarea {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #eee;
-    border-radius: 8px;
-    font-size: 16px;
-    transition: 0.3s;
-    box-sizing: border-box;
-}
-
-/* 表單點擊時的橘色光暈 */
-.lions-form input:focus, .lions-form textarea:focus {
-    border-color: #ff6600;
-    outline: none;
-    box-shadow: 0 0 10px rgba(255, 102, 0, 0.1);
-}
-
-.submit-btn {
-    background-color: #ff6600;
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 50px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    width: 100%;
-    transition: 0.3s;
-}
-
-.submit-btn:hover {
-    background-color: #000;
-    transform: translateY(-3px);
-}
-
-/* 手機版：變回單欄 */
-@media (max-width: 768px) {
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-}
 /* ========================================= */
 /* 🏟️ 亞太主場：全區塊置中佈局修正           */
 /* ========================================= */
@@ -2064,7 +1423,7 @@ a.ug-card:visited {
     text-align: center;      /* ✨ 讓標題與內容水平置中 */
     width: 100%;
     max-width: 1200px;       /* 稍微放大寬度，讓置中更有氣勢 */
-    margin: 0 auto 100px auto; 
+    margin: 0 auto 100px auto;
     padding: 0 20px;         /* 給予左右呼吸空間 */
     box-sizing: border-box;
 }
@@ -2074,12 +1433,12 @@ a.ug-card:visited {
     text-align: center;
     margin-bottom: 50px;
     padding: 0 15px 10px 15px; /* 增加底部的留白給底線 */
-    
+
     /* 🎨 置中風格美化：移除左豎線，改用更有「中心感」的底線 */
     position: relative;
-    border-left: none;       
-    border-bottom: 5px solid #ff6600; 
-    
+    border-left: none;
+    border-bottom: 5px solid #ff6600;
+
     font-size: 2.2rem;
     color: #333;
     text-transform: uppercase;
@@ -2087,124 +1446,7 @@ a.ug-card:visited {
 
 /* 移除原本的 ::before 豎線 (如果你之前有加的話) */
 .section-title::before {
-    display: none; 
-}
-
-/* 2. 互動地圖容器置中 */
-.interactive-container {
-    margin: 0 auto;          /* ✨ 強制容器在 section 中間 */
-    display: grid;
-    grid-template-columns: 250px 1fr; /* 保持你的側邊欄功能 */
-    gap: 30px;
-    background: #fff;
-    padding: 30px;
-    border-radius: 25px;     /* 稍微加圓一點，更有現代感 */
-    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
-    
-    /* 容器內部的文字恢復靠左，閱讀才不會奇怪 */
-    text-align: left; 
-}
-
-/* 手機版：強制變單欄置中 */
-@media (max-width: 768px) {
-    .interactive-container {
-        grid-template-columns: 1fr;
-        padding: 20px;
-    }
-}
-/* ========================================= */
-/* 🦁 儀表板：並列排版與比賽卡片美化         */
-/* ========================================= */
-
-.dashboard-section {
-    max-width: 1200px;
-    margin: 60px auto;
-    padding: 0 20px;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* 左右 1:1 分割 */
-    gap: 40px;
-    align-items: start;
-}
-
-/* 標題樣式統一：置中且帶有橘色底線 */
-.section-title.underline {
-    display: block;
-    text-align: center;
-    border-left: none !important;
-    padding-left: 0;
-    margin-bottom: 40px;
-    position: relative;
-    font-size: 2.5rem;
-}
-
-
-
-/* --- 左側：比賽卡片圖形設計 (依據 image_63c2bb.png) --- */
-.game-card-graphic {
-    position: relative;
-    background-color: #fff;
-    height: 350px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-.orange-slant-bg {
-    position: absolute;
-    width: 120%;
-    height: 120px;
-    background-color: #ff6600;
-    transform: rotate(-10deg);
-    z-index: 1;
-}
-
-.game-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.team-logo img {
-    height: 140px;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
-}
-
-.game-score {
-    font-size: 5rem;
-    font-weight: 900;
-    color: #000;
-}
-
-.live-pill {
-    position: relative;
-    z-index: 2;
-    margin-top: 30px;
-    background: linear-gradient(to right, #ffcc66, #ff9933);
-    padding: 10px 35px;
-    border-radius: 50px;
-    font-size: 1.8rem;
-    font-weight: 900;
-    color: #000;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.white-dot {
-    width: 15px;
-    height: 15px;
-    background-color: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #fff;
+    display: none;
 }
 
 /* --- 右側：戰績表修正 --- */
@@ -2213,125 +1455,10 @@ a.ug-card:visited {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
-/* 手機版：自動變垂直排列 */
-@media (max-width: 900px) {
-    .dashboard-grid { grid-template-columns: 1fr; }
-    .game-score { font-size: 3.5rem; }
-    .team-logo img { height: 100px; }
-}
-/* ========================================= */
-/* 🏟️ 新版比賽卡片樣式 (依據新圖優化)        */
-/* ========================================= */
-
-.dashboard-section {
-    max-width: 1200px;
-    margin: 60px auto;
-    padding: 0 20px;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr; /* 讓戰績表稍微寬一點比較好讀 */
-    gap: 40px;
-    align-items: start;
-}
-
-/* --- 左側卡片設計 --- */
-.game-ticket-card {
-    background-color: #fdf1e7; /* 奶油色背景 */
-    border-radius: 30px;
-    overflow: hidden;
-    padding: 0;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-    text-align: center;
-    border: 1px solid #eee;
-}
-
-.ticket-header {
-    padding: 30px 20px 10px 20px;
-}
-
-.ticket-info-line {
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: #1a1a1a;
-    border-bottom: 4px solid #1a3b5d; /* 深藍色底線 */
-    display: inline-block;
-    padding-bottom: 5px;
-    margin-bottom: 15px;
-}
-
-.match-number-pill {
-    background-color: #ff9933; /* 橘黃色藥丸 */
-    color: #000;
-    display: inline-block;
-    padding: 5px 25px;
-    border-radius: 50px;
-    font-weight: 900;
-    font-size: 1.2rem;
-}
-
-.ticket-main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding: 30px 0;
-    flex-direction: row;
-}
-
-.ticket-team img {
-    height: 120px;
-    width: auto;
-}
-
-.ticket-score {
-    font-size: 5rem;
-    font-weight: 900;
-    color: #000;
-    font-family: 'Arial Black', sans-serif;
-}
-
-.ticket-footer {
-    background-color: #ff6600; /* 經典猛獅橘 */
-    padding: 20px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transform: skewY(-2deg) translateY(10px); /* 輕微斜切效果 */
-    flex-direction: row;
-}
-
-.live-tag {
-    transform: skewY(2deg); /* 把文字轉回來 */
-    color: #fff;
-    font-size: 3.5rem;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.live-dot-white {
-    width: 35px;
-    height: 35px;
-    background-color: #fff;
-    border-radius: 50%;
-}
-
-/* --- 右側戰績表微調 --- */
-.standings-dashboard {
-    margin: 0 !important;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-}
-
 /* 手機版：變回單欄 */
 @media (max-width: 900px) {
     .dashboard-grid { grid-template-columns: 1fr; }
-    .ticket-score { font-size: 3.5rem; }
-    .ticket-team img { height: 80px; }
+
 }
 /* ========================================= */
 /* 📅 首頁賽程表專屬樣式                     */
@@ -2403,7 +1530,7 @@ a.ug-card:visited {
 .dashboard-grid {
     display: grid;
     /* ✨ 左邊固定 1500px (瘦版)，右邊佔滿剩餘空間 */
-    grid-template-columns: 300px 1fr; 
+    grid-template-columns: 300px 1fr;
     gap: 100px;
     align-items: center;
     margin-top: 100px;
@@ -2421,73 +1548,14 @@ a.ug-card:visited {
 }
 .section-title.underline::before { display: none !important; }
 
-
-/* 直播卡片設計 (依據 image_625a96.png 優化) */
-.game-ticket-v3 {
-    background-color: #fdf1e7; /* 奶油色 */
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    text-align: center;
-    transition: 0.3s;
-}
-
-.game-ticket-v3:hover { transform: translateY(-5px); }
-
-.ticket-top { padding: 20px 10px; }
-.ticket-top p { font-size: 1.1rem; font-weight: bold; border-bottom: 2px solid #1a3b5d; padding-bottom: 5px; }
-.match-no { background: #ff9933; border-radius: 50px; padding: 2px 10px; font-size: 0.8rem; }
-
-.ticket-body { padding: 95px 0; display: flex; flex-direction: row; align-items: center; gap: 10px; justify-content: center;
-align-items: center;}
-.team-logo-v3 { height: 105px; }
-.score-v3 { font-size: 2.5rem; font-weight: 900; }
-
-.ticket-footer-live {
-    background-color: #ff6600;
-    color: white;
-    padding: 12px 0;
-    font-size: 2rem;
-    font-weight: 900;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
 /* 閃爍動畫 */
-.live-dot-pulse {
-    width: 15px; height: 15px; background: #fff; border-radius: 50%;
-    animation: pulse-live 1.2s infinite;
-}
+
 @keyframes pulse-live {
     0% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.2); opacity: 0.5; }
     100% { transform: scale(1); opacity: 1; }
 }
-/* ========================================= */
-/* 🦁 左右並排核心樣式                       */
-/* ========================================= */
 
-.dashboard-wrapper {
-    display: flex;             /* ✅ 啟動彈性佈局，讓內容左右排 */
-    justify-content: center;   /* ✅ 讓整個區塊在網頁中間 */
-    align-items: center;   /* ✅ 讓兩邊的頂部對齊 */
-    gap: 50px;                 /* ✅ 設定左右兩邊的間距 */
-    max-width: 1100px;         /* ✅ 限制寬度，不要讓它們跑太遠 */
-    margin: 60px auto;         /* ✅ 讓整個容器置中 */
-    flex-direction: row;
-}
-
-/* 為了讓並排更穩定，建議各別設定寬度比例 */
-.game-card-side {
-    flex: 0 0 300px;           /* ✅ 固定左邊卡片寬度為 300px */
-}
-
-.standings-side {
-    flex: 1;                   /* ✅ 右邊戰績表自動填滿剩餘空間 */
-    min-width: 0;              /* 防止內容撐破格子 */
-}
 /* ========================================= */
 /* 🦁 全站超連結格式重置                     */
 /* ========================================= */
@@ -2497,32 +1565,18 @@ a {
     color: inherit;                  /* 讓連結顏色繼承父層文字顏色 */
 }
 
-/* 針對你的直播票券連結做額外保險 */
-.ticket-link, 
-.ticket-link:hover, 
-.ticket-link:active {
-    text-decoration: none !important;
-    border: none !important;          /* 確保沒有邊框線 */
-    outline: none !important;         /* 確保點擊時沒有外框 */
-}
 /* ========================================= */
 /* 🦁 手機版專屬修正 (螢幕寬度小於 768px)    */
 /* ========================================= */
 @media (max-width: 768px) {
-
     /* 1. 儀表板：從並排變為上下堆疊 */
     .dashboard-grid {
-        display: flex !important;
-        flex-direction: column !important; /* 強制垂直排列 */
-        gap: 40px !important;
-        padding: 0 15px !important;
         border-radius: 10px !important;
     }
 
     /* 2. 直播卡片：在手機上寬度全滿 */
-    .dashboard-col-left, 
-    .dashboard-col, 
-    .game-ticket-v3 {
+
+    .dashboard-col {
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto;
@@ -2531,15 +1585,10 @@ a {
 
     /* 3. 戰績表：解決「爆出去」的問題 (橫向捲動) */
     .table-container {
-        display: block !important;
-        width: 100% !important;
-        overflow-x: auto !important; /* ✨ 關鍵：表格可以左右滑動，不會撐破網頁 */
         -webkit-overflow-scrolling: touch; /* 讓手機滑動更順暢 */
-        border-radius: 10px;
     }
 
     .standings-table {
-        min-width: 600px !important; /* 確保表格內容不會被擠成一團 */
         font-size: 0.9rem !important; /* 字體稍微縮小 */
     }
 
@@ -2549,35 +1598,19 @@ a {
         margin-bottom: 25px !important;
     }
 
-    .ticket-score-text, 
-    .score-v3 {
-        font-size: 2.2rem !important; /* 縮小手機版的比數文字 */
-    }
-
-    .team-logo-small, 
-    .team-logo-v3 {
-        height: 60px !important; /* 縮小球隊 Logo */
-    }
-
     /* 5. 本月賽程：圖片寬度自適應 */
-    .schedule-img-box img, 
+
     .main-calendar-img {
         width: 100% !important;
         height: auto !important;
         border-radius: 10px !important;
     }
 
-    .schedule-notice-box, 
-    .schedule-footer-notice {
-        padding: 15px !important;
-        font-size: 0.9rem !important; /* 讓文字在小螢幕好讀 */
-    }
 }
 /* ========================================= */
 /* 🦁 終極手機版 RWD 整合補丁 (清爽版)       */
 /* ========================================= */
 @media (max-width: 768px) {
-
     /* 1. 大框架：強制垂直並置中 */
     .dashboard-grid {
         display: flex !important;
@@ -2587,33 +1620,6 @@ a {
         padding: 0 !important;
         margin: 0 !important;
         gap: 30px !important;
-    }
-
-    /* 2. 直播區：橫向擴張 + 左右絕對置中 */
-    .game-ticket-v3, 
-    .game-ticket-clean, 
-    .ticket-link {
-        display: block !important;
-        width: 95% !important;         /* ✅ 寬度佔滿 95% */
-        max-width: 500px !important;   /* ✅ 允許它在大手機上更寬 */
-        margin: 0 auto !important;     /* ✅ 強制水平置中 */
-        left: 0 !important;
-        right: 0 !important;
-        position: relative !important;
-    }
-
-    /* 3. 直播區內容：稍微變矮一點點，看起來更精緻 */
-    .ticket-body {
-        padding: 15px 0 !important;    /* 縮減上下間距 */
-        gap: 10px !important;
-    }
-
-    .team-logo-v3 {
-        height: 60px !important;       /* 縮小手機版 Logo */
-    }
-
-    .score-v3 {
-        font-size: 2.5rem !important;  /* 縮小比數文字 */
     }
 
     /* 4. 戰績表：橫向捲動 + 寬度對齊 */
@@ -2629,13 +1635,7 @@ a {
         min-width: 600px !important;   /* 確保表格內容不擠壓 */
     }
 
-    /* 5. 標題：修正歪斜問題 */
-    .section-title {
-        text-align: center !important;
-        padding-left: 0 !important;    /* ✅ 關鍵：移除桌機版留下的 25px */
-        width: 100% !important;
     }
-}
 @media (max-width: 768px) {
     /* 1. 縮短手機版標題下方的橘色底線 */
     .section-title.underline::after {
@@ -2646,29 +1646,10 @@ a {
 
     /* 2. 修正標題容器，確保置中感 */
     .section-title {
-        font-size: 1.6rem !important; /* 稍微縮小字體，手機版才不會太壓迫 */
         letter-spacing: 2px !important; /* 增加一點字距，更有設計感 */
     }
 }
-/* ========================================= */
-/* 🎥 影片新聞卡片微調                       */
-/* ========================================= */
 
-.video-news-card {
-    display: flex;
-    flex-direction: column;
-}
-
-/* 確保影片填滿卡片上半部，並保持圓角 */
-.video-news-card .video-wrapper {
-    border-radius: 20px 20px 0 0; /* 配合你原本的 news-card 圓角 */
-    padding-bottom: 56.25%;      /* 16:9 比例 */
-}
-
-/* 移除滑鼠移上去時可能產生的邊框衝突 */
-.video-news-card:hover .video-wrapper {
-    border-radius: 20px 20px 0 0;
-}
 /* ========================================= */
 /* 📸 新聞卡片封面照樣式                     */
 /* ========================================= */
@@ -2730,103 +1711,12 @@ a {
     padding: 10px 0;
     border-bottom: 1px dashed #eee;
 }
-.stadium-interactive {
-    display: flex;
-    gap: 30px;
-    padding: 20px;
-}
-
-/* 預設區塊顏色 */
-.map-zone {
-    fill: rgba(0, 0, 0, 0.2); 
-    stroke: #fff;
-    stroke-width: 2;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-/* 滑鼠移上去時變橘色 */
-.map-zone:hover {
-    fill: rgba(255, 102, 0, 0.8);
-}
-
-/* 被選中時的效果 */
-.map-zone.active {
-    fill: #ff6600 !important;
-    stroke: #000;
-}
-/* ========================================= */
-/* 🏟️ 互動球場地圖佈局補丁                   */
-/* ========================================= */
-
-.stadium-interactive {
-    display: flex;             /* ✅ 關鍵：啟動左右並排 */
-    gap: 40px;                 /* 左右兩邊的間距 */
-    background: #fff;
-    padding: 30px;
-    border-radius: 25px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-    margin-bottom: 60px;
-    align-items: flex-start;   /* 頂部對齊 */
-}
-
-/* 左側：地圖區容器 */
-.map-box {
-    flex: 1.5;                 /* 讓地圖佔比較大的空間 */
-    background-color: #f9f9f9;
-    border-radius: 15px;
-    padding: 20px;
-    border: 1px solid #eee;
-}
-
-/* 右側：資訊面板 */
-#info-display {
-    flex: 1;                   /* 資訊欄佔剩餘空間 */
-    background: #fdf1e7;       /* 奶油色底色，呼應首頁風格 */
-    padding: 30px;
-    border-radius: 20px;
-    border-left: 6px solid #ff6600; /* 標誌性的猛獅橘線 */
-}
-
-#info-name {
-    font-size: 1.8rem;
-    color: #333;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 10px;
-}
-
-#info-text {
-    line-height: 1.8;
-    color: #555;
-    margin-bottom: 20px;
-}
 
 /* 手機版：自動變回上下堆疊 */
-@media (max-width: 900px) {
-    .stadium-interactive {
-        flex-direction: column;
-    }
-}
-.map-zone {
-    fill: rgba(0, 0, 0, 0.1);  /* 平常淡淡的灰色 */
-    stroke: #ff6600;           /* 橘色邊框 */
-    stroke-width: 2;
-    cursor: pointer;
-    transition: 0.3s;
-}
 
-.map-zone:hover {
-    fill: rgba(255, 102, 0, 0.6); /* 滑鼠移上去變橘色 */
-    transform: scale(1.1);        /* 稍微放大 */
-}
-
-.map-zone.active {
-    fill: #ff6600 !important;     /* 點選後變實心橘 */
-}
 @media (max-width: 768px) {
     /* 1. 統一修正應援區所有標題的底線 */
-    .section-title::after, 
+    .section-title::after,
     .section-title.underline::after {
         width: 60px !important;      /* ✅ 從滿版縮短為 60px，視覺更集中 */
         height: 3px !important;      /* 稍微變細，增加高級感 */
@@ -2838,19 +1728,15 @@ a {
     /* 2. 針對應援專區標題文字的微調 */
     .section-title {
         font-size: 1.6rem !important; /* 讓字體大小更適合手機閱讀 */
-        margin-bottom: 45px !important; /* 留出空間給縮短後的底線 */
-        display: block !important;
-        text-align: center !important;
-        padding-left: 0 !important;   /* 移除桌機版可能的位移 */
     }
 }
 body {
     background-color: #f5f5f5;
     font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
     margin: 0;
-    display: block; 
+    display: block;
     /* ✅ 關鍵安全鎖：防止左右出現捲軸/白邊 */
-    overflow-x: hidden; 
+    overflow-x: hidden;
     width: 100%;
 }
 
@@ -2863,7 +1749,6 @@ body {
 /* 🦁 應援專區手機版最終修正補丁              */
 /* ========================================= */
 @media (max-width: 768px) {
-    
     /* 1. 殺掉導致白邊的 100vw，改用更穩定的 100% */
     body, html {
         overflow-x: hidden !important;
@@ -3060,7 +1945,6 @@ body {
 /* 🦁 歷史沿革頁面：手機版 (max-width: 768px) */
 /* ========================================= */
 @media (max-width: 768px) {
-
     /* 1. 英雄背景區：縮小高度，讓標題更集中 */
     .history-hero {
         height: 50vh !important;
@@ -3070,29 +1954,13 @@ body {
     .eng-title { font-size: 2.5rem !important; }
     .sub-title { font-size: 1rem !important; padding: 0 20px; }
 
-    /* 2. 數據統計列：改為垂直排列 */
-    .history-stats-bar {
-        flex-direction: column !important;
-        gap: 40px !important;
-        padding: 40px 0 !important;
-    }
-
-    .stat-num { font-size: 3rem !important; }
-    .stat-divider {
-        width: 50px;
-        height: 2px;
-        background: #333;
-        margin: 0 auto;
-        display: block; /* 讓分隔線從垂直變水平 */
-    }
-
     /* 3. 數位雜誌排版：圖文垂直堆疊 */
     .magazine-history-v2 {
         padding: 0 20px !important;
         margin: 50px auto !important;
     }
 
-    .mag-row, 
+    .mag-row,
     .mag-row.rev {
         flex-direction: column !important; /* ✅ 不管奇偶數，一律圖片在上、文字在下 */
         gap: 30px !important;
@@ -3235,7 +2103,7 @@ body {
         align-items: flex-start;
         gap: 5px;
     }
-    
+
     .spec-bar:hover {
         transform: none; /* 手機版不執行右推動畫 */
     }
@@ -3310,28 +2178,21 @@ body {
 /* === 新聞卡片樣式修正 === */
 .news-card {
     background: white;
-    border: 2px solid #e0e0e0; 
-    border-radius: 20px; 
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    
+
     /* ❌ 刪除這行：width: 400px; */
     width: 100% !important; /* ✅ 改成 100%，由 Grid 決定寬度 */
     max-width: 450px;       /* ✅ 設定最大寬度，避免在大螢幕上長太胖 */
-    
+
     margin: 0 auto;         /* 確保卡片在格子裡置中 */
     overflow: hidden;
     text-align: left;
     transition: all 0.3s ease;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
 
-/* 確保網格容器在大螢幕置中 */
-.news-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    gap: 40px;
-    justify-content: center; /* 讓內容物水平置中 */
-}
 /* 🦁 接駁頁面專屬 CSS */
 .shuttle-hero {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/unilions_2026.jpg');
@@ -3446,46 +2307,9 @@ body {
     box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
     transform: translateY(-3px); /* 輕微浮起感 */
 }
-/* 🦁 推薦班次標籤樣式 */
-.rec-train-box {
-    background: #fff5ee; /* 極淡橘色背景 */
-    border: 1.5px dashed #ff6600; /* 猛獅橘虛線框 */
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    position: relative;
-}
-
-.rec-badge {
-    position: absolute;
-    top: -10px;
-    left: 15px;
-    background: #ff6600;
-    color: white;
-    font-size: 0.75rem;
-    padding: 2px 10px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.rec-train-box p {
-    font-size: 0.9rem;
-    margin: 0;
-    color: #333;
-    line-height: 1.5;
-}
 
 /* 🦁 修正手機版寬度溢出 */
 @media (max-width: 768px) {
-    .shuttle-grid {
-        /* ✅ 關鍵修正：將最小值改為 0，讓 Grid 隨螢幕縮放 */
-        grid-template-columns: minmax(0, 0.5fr); 
-        gap: 0px;
-        padding: 0 0px; /* 增加兩側留白，避免貼齊邊緣 */
-        width: 100%;
-        box-sizing: border-box;
-    }
-
     .route-card {
         width: 90%; /* 確保卡片不會超出父容器 */
         max-width: 90%;
@@ -3498,57 +2322,8 @@ body {
         word-break: break-all; /* 防止長字撐開 */
     }
 
-    /* 讓發車時間可以自動換行，不撐破卡片 */
-    .schedule-block p {
-        font-size: 0.8rem;
-        line-height: 1.6;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
     }
-}
-.magazine-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 電腦版 2x2 排版 */
-    gap: 20px;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
 
-.mag-card {
-    height: 400px;
-    border-radius: 15px;
-    position: relative;
-    overflow: hidden;
-    background-size: cover;
-    background-position: center;
-    transition: 0.5s ease;
-    cursor: pointer;
-}
-
-.mag-card::after { /* 漸層遮罩，讓文字清楚 */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-}
-
-.mag-card:hover { transform: scale(1.02); }
-
-.mag-content {
-    position: absolute;
-    bottom: 30px;
-    left: 30px;
-    z-index: 2;
-    color: white;
-}
-
-.mag-tag { background: #ff6600; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; }
-
-@media (max-width: 768px) {
-    .magazine-grid { grid-template-columns: 1fr; } /* 手機版變單行 */
-    .mag-card { height: 250px; }
-}
 /* 🦁 圖片卡片視覺優化 */
 .guide-grid {
     display: grid;
@@ -3611,6 +2386,229 @@ body {
 .tip-card {
     border: 2px solid #ff6600;
 }
+
+/* ========================================= */
+/* 🍗 亞太美食地圖 (guide.html)               */
+/* ========================================= */
+.food-header {
+    max-width: 1000px;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* 底線只跟文字一樣長：table 會縮到內容寬度，再用 auto margin 置中 */
+.food-header .section-title.underline {
+    display: table;
+    margin: 0 auto 25px;
+}
+
+.food-intro {
+    color: #555;
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto 30px;
+}
+
+.food-map {
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+.food-map img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.food-map figcaption {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+.food-main {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+}
+
+.food-zone-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 60px 0 0;
+    padding-left: 14px;
+    border-left: 6px solid #ff6600;
+    font-size: 1.5rem;
+    color: #1a3b5d;
+}
+
+.food-zone-title span {
+    background: #1a3b5d;
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.food-grid {
+    margin: 25px 0 0;
+    padding: 0;
+}
+
+.food-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card .card-img-wrapper {
+    background: #f1f1f1;
+}
+
+/* 同一張卡片的多張照片疊在一起，只顯示 is-active 那張 */
+.food-card .card-img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.food-card .card-img.is-active {
+    opacity: 1;
+}
+
+.food-card .food-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a3b5d, #2f5f8f);
+}
+
+.food-noimg-text {
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+}
+
+.food-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.food-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+}
+
+.food-dots button.is-active {
+    background: #ff6600;
+}
+
+.food-cat {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ff6600;
+    letter-spacing: 1px;
+}
+
+.food-card h3 {
+    margin: 6px 0 12px;
+    color: #1a3b5d;
+}
+
+.food-note {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #888;
+    margin: 10px 0 6px;
+}
+
+.food-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.food-items li {
+    background: #fff4e6;
+    color: #8a4b00;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.food-pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed #eee;
+}
+
+.food-pay::before {
+    content: "💳";
+    margin-right: 2px;
+}
+
+.food-pay span {
+    font-size: 0.75rem;
+    color: #1a3b5d;
+    border: 1px solid #c9d6e3;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.food-card .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card .food-pay {
+    margin-top: auto;
+}
+
+.food-card.tip-card .guide-list {
+    padding-left: 0;
+    list-style: none;
+    line-height: 1.8;
+}
+
+.food-source {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.food-source a {
+    color: #ff6600;
+}
+
+@media (max-width: 768px) {
+    .food-zone-title {
+        font-size: 1.25rem;
+        margin-top: 45px;
+    }
+    .food-header {
+        margin-top: 40px;
+    }
+}
 .unilions-food {
     height: 500px;
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/unilions_foods.jpg');
@@ -3623,34 +2621,7 @@ body {
     color: white;
     margin-top: 60px;
 }
-/* 🦁 美食頁面：標題與底線置中 */
-.center-header {
-    width: 100%;
-    text-align: center; /* ✅ 文字置中 */
-    margin: 80px 0 40px; /* 避開固定在頂部的導覽列 */
-}
 
-.center-header .section-title.underline {
-    display: inline-block; /* ✅ 讓容器寬度隨文字長度縮放，底線才能對齊中心 */
-    position: relative;
-    padding-bottom: 12px;
-    border-bottom: none !important; /* ✅ 移除全域可能存在的長底線 */
-    border-left: none !important;   /* ✅ 移除你在 .unilions_food 等設定的左邊框 */
-    padding-left: 0 !important;
-}
-
-/* 🎯 繪製置中橘色短線 */
-.center-header .section-title.underline::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;            /* 移至一半處 */
-    transform: translateX(-50%); /* ✅ 往回推一半，達成絕對置中 */
-    width: 60px;          /* 橘線寬度 */
-    height: 4px;          /* 橘線粗細 */
-    background-color: #ff6600; /* 猛獅橘 */
-    border-radius: 10px;
-}
 /* --- 資料來源區塊樣式 --- */
 .credits-section {
     max-width: 1200px;
@@ -3772,54 +2743,6 @@ body {
     margin-bottom: 70px;
 }
 
-.calendar-desc {
-    color: #555;
-    font-size: 1.1rem;
-    margin-top: 10px;
-}
-
-/* 網格佈局 (預設電腦版：一排 2 到 4 張) */
-.calendar-gallery {
-    display: grid;
-    /* 這裡的 350px 決定了圖片多小才會換行，可依據你的圖片比例微調 */
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
-}
-
-/* 單張月份卡片設計 */
-.calendar-item {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    background: #fff;
-    border: 1px solid #eee;
-}
-
-.calendar-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
-
-.calendar-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* 月份小標籤 (壓在圖片底部或頂部) */
-.month-label {
-    background: #1a3b5d; /* 統一獅深藍 */
-    color: #fff;
-    text-align: center;
-    padding: 10px 0;
-    font-weight: bold;
-    letter-spacing: 1px;
-    font-size: 1.1rem;
-    border-top: 3px solid #ff6600; /* 猛獅橘點綴 */
-}
-
 /* --- 手機版 RWD 微調 (手機版月曆區塊) --- */
 @media (max-width: 768px) {
     .monthly-calendar-page {
@@ -3827,18 +2750,10 @@ body {
         padding: 0 15px;
     }
 
-    .calendar-gallery {
-        grid-template-columns: 1fr; /* 手機版強制單欄 */
-        gap: 20px;
-    }
-
     .calendar-header .section-title {
         font-size: 1.5rem;
     }
 
-    .calendar-desc {
-        font-size: 0.95rem;
-    }
 }
 /* --- 標籤列 (Tab System) 樣式 --- */
 .tab-container {
@@ -3964,48 +2879,20 @@ body {
 /* --- 手機版 RWD 微調 --- */
 @media (max-width: 768px) {
     /* 手機版強制全部變成上圖下文，不論有沒有 reverse */
-    .story-block, 
+    .story-block,
     .story-block.reverse {
-        flex-direction: column; 
+        flex-direction: column;
         gap: 20px;
         margin-bottom: 50px;
     }
-    
+
     .story-content h3 {
         font-size: 1.5rem;
     }
 }
-.weekly-record-bar {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 30px;
-}
-.record-box {
-    background: #1a3b5d;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-.game-report-card {
-    border-left: 5px solid #ff6600;
-    padding-left: 20px;
-    margin-bottom: 40px;
-    background: #fdfdfd;
-}
-.game-date {
-    color: #1a3b5d;
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-}
+
 .orange-text { color: #ff6600; font-weight: bold; }
-.video-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #ff6600;
-    text-decoration: none;
-    border-bottom: 1px solid #ff6600;
-}
+
 /* 確保三欄完美並排 */
 .news-grid-three {
     display: grid;
@@ -4077,7 +2964,7 @@ body {
         grid-template-columns: 1fr !important;
         padding: 10px 12px !important;
         gap: 20px;
-        
+
     }
 
     /* 修正手機版卡片內距，釋放空間給字體 */
@@ -4085,7 +2972,7 @@ body {
         padding: 15px 10px !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        
+
     }
 
     /* 橫列容器在手機版吃滿寬度 */
@@ -4096,7 +2983,7 @@ body {
         display: flex !important;
         justify-content: space-between !important;
         align-items: center !important;
-        
+
     }
 
     /* 🚨 專屬手機版的名字樣式：強制橫排、縮小字體、不換行 */
@@ -4105,7 +2992,7 @@ body {
         font-weight: bold !important;
         white-space: nowrap !important; /* 強制不換行 */
         flex-shrink: 0 !important;
-        
+
     }
 
     /* 🚨 專屬手機版的狀態標籤樣式：強制橫排、不換行 */
@@ -4115,7 +3002,7 @@ body {
         padding: 4px 10px !important;
         white-space: nowrap !important; /* 強制不換行 */
         flex-shrink: 0 !important;
-        
+
     }
     /* ==========================================================================
    📺 YouTube 影音 16:9 比例強制鎖定
@@ -4138,7 +3025,4 @@ body {
     border: 0 !important;
 }
 }
-
-
-
 

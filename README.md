@@ -6,7 +6,7 @@
 
 - 根目錄 HTML：首頁 `index.html`、賽程月曆 `calendar.html`、球隊歷史 `history.html`、球員名單 `roster.html`、主場攻略 `stadium.html`、接駁資訊 `shuttle.html`、球場美食 `guide.html`、應援專區 `cheer.html`、網站故事 `story.html`、資料來源 `credits.html` 等。
 - `player/`：球員個人介紹；`player/pitcher/`：投手個人介紹。
-- `cheerlions/`：Uni-Girls 與應援人物的個人頁。
+- `cheerlions/`：Uni-Girls 與應援人物的個人頁；共用樣式為 `profile-soft.css`（faye / mina / se7en / yuki）與 `profile-classic.css`（daping / york）。
 - `news/`：新聞內頁與週報資料。
 - `images/`：全站圖片；其下再依球員、應援、歷史、月曆等用途分類。
 - `style.css`：多數頁面共用的全站樣式與各頁專用樣式。

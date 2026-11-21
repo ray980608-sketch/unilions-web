@@ -6,7 +6,7 @@
     <title>亞太美食 | 一號隊友專屬站</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
+<body>
 
     <header class="navbar">
     <div class="logo">
@@ -35,82 +35,287 @@
     </ul>
 </nav>
 </header>
-</header>
+
     <section class="unilions-food">
-        <h1>亞太球場美食地圖()</h1>
-        <p> ASIA-PACIFIC BASEBALL STADIUM FOOD MAP</p>
+        <h1>亞太球場美食地圖</h1>
+        <p>ASIA-PACIFIC BASEBALL STADIUM FOOD MAP</p>
     </section>
-</section>
 
-        <section class="section-header">
-            <h2 class="section-title underline">美食介紹 Food MAP</h2>
-<main class="guide-grid">
-    
-    <div class="guide-card">
-        <div class="card-img-wrapper">
-            <img src="images/kfc_pizzahut.jpg" alt="連鎖美食" class="card-img">
-            <span class="img-tag">FAST FOOD</span>
-        </div>
-        <div class="card-content">
-            <h3>經典連鎖戰線</h3>
-            <p class="loc-text">📍 位置：L2-2 / R2-4</p>
-            <ul class="guide-list">
-                <li>🍗 肯德基：個人餐與蛋撻</li>
-                <li>🍕 必勝客：獨享比薩</li>
-                <li>🍣 爭鮮 gogo：壽司餐盒</li>
-            </ul>
-        </div>
-    </div>
+    <section class="food-header">
+        <h2 class="section-title underline">美食介紹 FOOD MAP</h2>
+        <p class="food-intro">
+            美食攤位集中在內野 2 樓與 3 樓的一壘、三壘兩側。從冰啤酒、炸雞、披薩到霜淇淋、手搖飲都有，
+            下面依樓層和方位整理，卡片左上角的數字對應官方美食地圖上的編號。
+        </p>
+        <figure class="food-map">
+            <img src="images/food/food-map.webp" alt="亞太棒球場場內美食分布圖" loading="lazy">
+            <figcaption>📍 場內美食分布圖（圖片來源：統一獅官網）</figcaption>
+        </figure>
+    </section>
 
-    <div class="guide-card">
-        <div class="card-img-wrapper">
-            <img src="images/chicken_rice.jpg" alt="主食推薦" class="card-img">
-            <span class="img-tag">SIGNATURE</span>
-        </div>
-        <div class="card-content">
-            <h3>府城特色主食</h3>
-            <p class="loc-text">📍 位置：L2-4 / R2-2</p>
-            <ul class="guide-list">
-                <li>🍚 馮羽樓：招牌嫩雞腿飯</li>
-                <li>🥪 OLA 古巴三明治：熱壓口感</li>
-                <li>🍜 府城得分食堂：擔仔乾麵</li>
-            </ul>
-        </div>
-    </div>
+    <main class="food-main">
 
-    <div class="guide-card">
-        <div class="card-img-wrapper">
-            <img src="images/ice_cream.jpg" alt="消暑飲品" class="card-img">
-            <span class="img-tag">DRINKS</span>
-        </div>
-        <div class="card-content">
-            <h3>看台消暑神露</h3>
-            <p class="loc-text">📍 位置：L2-6 / L3-2 / R2-5</p>
-            <ul class="guide-list">
-                <li>🍦 青春園：北海道霜淇淋</li>
-                <li>🧋 咪可吧：尚勇紅韻鮮奶茶</li>
-                <li>🥤 摩森翠綠：MVP 蜜桃綠</li>
-            </ul>
-        </div>
-    </div>
+        <!-- ===== 2F 一壘側 ===== -->
+        <h3 class="food-zone-title">2F 一壘側 <span>R2</span></h3>
+        <div class="guide-grid food-grid">
 
-    <div class="guide-card tip-card">
-        <div class="card-img-wrapper">
-            <img src="images/station_tip.jpg" alt="站長攻略" class="card-img">
-            <span class="img-tag">MASTER TIP</span>
-        </div>
-        <div class="card-content">
-            <h3>一號隊友生存策略</h3>
-            <p><strong>台南車站人帶路：</strong></p>
-            <ul class="guide-list">
-                <li>💳 <strong>行動支付：</strong> 手機充好電，Line Pay 走天下。</li>
-                <li>🚆 <strong>後站補給：</strong> 火車轉接駁前的最後採買點。</li>
-                <li>🦁 <strong>福利社：</strong> 瓶裝水跟甜點的快速救援站。</li>
-            </ul>
-        </div>
-    </div>
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/taiwan-beer.webp" alt="台灣啤酒" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">2 ｜ R2-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">啤酒</span>
+                    <h3>台灣啤酒</h3>
+                    <ul class="food-items"><li>金牌生啤酒</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
 
-</main>
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/ola-1.webp" alt="OLA古巴三明治" class="card-img is-active" loading="lazy">
+                    <img src="images/food/ola-2.webp" alt="OLA古巴三明治" class="card-img" loading="lazy">
+                    <span class="img-tag">2 ｜ R2-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">輕食</span>
+                    <h3>OLA古巴三明治</h3>
+                    <ul class="food-items"><li>古巴三明治</li></ul>
+                    <div class="food-pay"><span>現金</span><span>台灣Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper food-noimg">
+                    <span class="food-noimg-text">龍家</span>
+                    <span class="img-tag">3 ｜ R2-3</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">涼麵</span>
+                    <h3>龍家</h3>
+                    <ul class="food-items"><li>涼麵</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/jinjila.webp" alt="金吉拉關東煮" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">3 ｜ R2-3</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">關東煮</span>
+                    <h3>金吉拉</h3>
+                    <ul class="food-items"><li>關東煮</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/sushi-1.webp" alt="爭鮮gogo 餐盒" class="card-img is-active" loading="lazy">
+                    <img src="images/food/sushi-2.webp" alt="定食8 餐盒" class="card-img" loading="lazy">
+                    <span class="img-tag">4 ｜ R2-4</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">日式餐盒</span>
+                    <h3>爭鮮gogo / 定食8</h3>
+                    <ul class="food-items"><li>壽司餐盒</li><li>丼飯</li><li>定食餐盒</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/mosen-1.webp" alt="摩森翠綠特調" class="card-img is-active" loading="lazy">
+                    <img src="images/food/mosen-2.webp" alt="摩森翠綠 蜜桃綠" class="card-img" loading="lazy">
+                    <span class="img-tag">5 ｜ R2-5</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">手搖飲</span>
+                    <h3>摩森翠綠</h3>
+                    <ul class="food-items"><li>MVP蜜桃綠</li><li>熱血蜂蜜檸</li><li>安打金桔檸</li><li>杜拜皇家鮮奶茶</li><li>每日限定特調</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ===== 2F 三壘側 ===== -->
+        <h3 class="food-zone-title">2F 三壘側 <span>L2</span></h3>
+        <div class="guide-grid food-grid">
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/kfc.webp" alt="肯德基套餐" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">8 ｜ L2-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">炸雞</span>
+                    <h3>肯德基</h3>
+                    <p class="food-note">個人餐 / 桶餐</p>
+                    <ul class="food-items"><li>咔啦脆雞</li><li>青花椒香麻脆雞</li><li>上校雞塊</li><li>蛋撻</li><li>可樂</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/pizzahut.webp" alt="必勝客比薩" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">8 ｜ L2-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">披薩</span>
+                    <h3>必勝客</h3>
+                    <p class="food-note">個人獨享餐</p>
+                    <ul class="food-items"><li>夏威夷</li><li>日式照燒雞</li><li>彩蔬鮮菇</li><li>和風章魚燒</li><li>超級總匯</li></ul>
+                    <p class="food-note">雙人芝心套餐</p>
+                    <ul class="food-items"><li>夏威夷</li><li>四小福</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/jiulu-1.webp" alt="揪撸串 椒麻涼粉" class="card-img is-active" loading="lazy">
+                    <img src="images/food/jiulu-2.webp" alt="揪撸串 冷鍋串串" class="card-img" loading="lazy">
+                    <span class="img-tag">9 ｜ L2-3</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">串串</span>
+                    <h3>揪撸串</h3>
+                    <ul class="food-items"><li>串串</li><li>涼粉</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/fengyulou.webp" alt="馮羽樓 中華烏雞飯" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">10 ｜ L2-4</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">便當</span>
+                    <h3>馮羽樓烏雞飯</h3>
+                    <ul class="food-items"><li>中華烏雞飯</li><li>招牌嫩雞腿飯</li><li>貴妃油雞腿飯</li><li>脆皮烤饅頭</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/lions-shop-l25-1.webp" alt="猛獅福利社門市" class="card-img is-active" loading="lazy">
+                    <img src="images/food/lions-shop-l25-2.webp" alt="猛獅福利社飲料" class="card-img" loading="lazy">
+                    <span class="img-tag">11 ｜ L2-5</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">福利社</span>
+                    <h3>猛獅福利社</h3>
+                    <ul class="food-items"><li>礦泉水</li><li>運動飲料</li><li>瓶裝飲料</li><li>甜品</li><li>餐盒</li><li>點心</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span><span>icash Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/qingchunyuan-1.webp" alt="青春園霜淇淋" class="card-img is-active" loading="lazy">
+                    <img src="images/food/qingchunyuan-2.webp" alt="青春園泰奶冰沙" class="card-img" loading="lazy">
+                    <span class="img-tag">12 ｜ L2-6</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">霜淇淋</span>
+                    <h3>猛獅福利社 x 青春園</h3>
+                    <ul class="food-items"><li>北海道牛奶霜淇淋</li><li>青森蘋果霜淇淋</li><li>瑞士黑巧霜淇淋</li><li>霜淇淋聖代</li><li>泰國手標奶茶冰沙</li><li>泰奶冰沙霜淇淋</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ===== 3F 一壘側 ===== -->
+        <h3 class="food-zone-title">3F 一壘側 <span>R3</span></h3>
+        <div class="guide-grid food-grid">
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/fucheng-1.webp" alt="府城得分食堂 擔仔乾麵" class="card-img is-active" loading="lazy">
+                    <img src="images/food/fucheng-2.webp" alt="府城得分食堂 乾麵" class="card-img" loading="lazy">
+                    <span class="img-tag">13 ｜ R3-1</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">麵食</span>
+                    <h3>府城得分食堂</h3>
+                    <ul class="food-items"><li>招牌擔仔乾麵</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/lions-shop-r32-1.webp" alt="猛獅水煎包" class="card-img is-active" loading="lazy">
+                    <img src="images/food/lions-shop-r32-2.webp" alt="猛獅福利社飲料" class="card-img" loading="lazy">
+                    <span class="img-tag">14 ｜ R3-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">福利社</span>
+                    <h3>猛獅福利社</h3>
+                    <ul class="food-items"><li>礦泉水</li><li>運動飲料</li><li>瓶裝飲料</li><li>甜品</li><li>餐盒</li><li>點心</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span><span>icash Pay</span></div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- ===== 3F 三壘側 ===== -->
+        <h3 class="food-zone-title">3F 三壘側 <span>L3</span></h3>
+        <div class="guide-grid food-grid">
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/shouyige-1.webp" alt="手壹閣鯛魚燒" class="card-img is-active" loading="lazy">
+                    <img src="images/food/shouyige-2.webp" alt="手壹閣鯛魚燒套餐" class="card-img" loading="lazy">
+                    <!-- 官網文字標示 R3-1，但美食地圖上為三壘側 15 號，依地圖分區 -->
+                    <span class="img-tag">15 ｜ R3-1</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">鯛魚燒</span>
+                    <h3>手壹閣</h3>
+                    <ul class="food-items"><li>多種口味鯛魚燒</li></ul>
+                    <div class="food-pay"><span>現金</span><span>LINE Pay</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card">
+                <div class="card-img-wrapper">
+                    <img src="images/food/mikoba.webp" alt="咪可吧茶飲" class="card-img is-active" loading="lazy">
+                    <span class="img-tag">16 ｜ L3-2</span>
+                </div>
+                <div class="card-content">
+                    <span class="food-cat">茶飲</span>
+                    <h3>猛獅福利社 x 咪可吧</h3>
+                    <ul class="food-items"><li>翡翠四季青</li><li>阿薩姆紅茶</li><li>獅王蜂蜜檸檬</li><li>尚勇紅韻鮮奶茶</li><li>大橘柳橙冬片青</li></ul>
+                    <div class="food-pay"><span>現金</span></div>
+                </div>
+            </article>
+
+            <article class="guide-card food-card tip-card">
+                <div class="card-content">
+                    <span class="food-cat">MASTER TIP</span>
+                    <h3>一號隊友生存策略</h3>
+                    <ul class="guide-list">
+                        <li>💵 <strong>帶點現金：</strong>不少攤位只收現金，零錢準備好排隊最快。</li>
+                        <li>📱 <strong>行動支付：</strong>LINE Pay 能用的攤位最多，手機記得充飽電。</li>
+                        <li>🦁 <strong>福利社：</strong>2F 三壘側與 3F 一壘側都有，買水跟點心最快。</li>
+                    </ul>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="food-source">資料來源：<a href="https://www.uni-lions.com.tw/activity/food/1" target="_blank">統一獅官網｜亞太棒球場場內美食地圖</a>。品項與付款方式以現場為準。</p>
+    </main>
+
 <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-column branding">
@@ -140,6 +345,7 @@
                     <li><a href="https://ticket.ibon.com.tw/Index/Sport" target="_blank">ibon 售票系統</a></li>
                     <li><a href="https://lioncrew.uni-lions.com.tw/" target="_blank">萊恩酷官網</a></li>
                     <li><a href="https://www.cpbl.com.tw/" target="_blank">CPBL 官網</a></li>
+                    <li><a href="credits.html"target="_blank">資料來源</a></li>
                 </ul>
             </div>
         </div>
@@ -148,3 +354,29 @@
             <p>&copy; 2026 Uni-Lions Fan Project. Designed by @chenray121 | 陳柏睿製作</p>
         </div>
     </footer>
+
+    <script>
+    // 有兩張照片的店鋪：加上小圓點，點一下切換照片
+    document.querySelectorAll('.food-card .card-img-wrapper').forEach(wrap => {
+        const imgs = wrap.querySelectorAll('.card-img');
+        if (imgs.length < 2) return;
+        const dots = document.createElement('div');
+        dots.className = 'food-dots';
+        imgs.forEach((img, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `第 ${i + 1} 張照片`);
+            if (i === 0) dot.classList.add('is-active');
+            dot.addEventListener('click', () => {
+                imgs.forEach(x => x.classList.remove('is-active'));
+                dots.querySelectorAll('button').forEach(x => x.classList.remove('is-active'));
+                img.classList.add('is-active');
+                dot.classList.add('is-active');
+            });
+            dots.appendChild(dot);
+        });
+        wrap.appendChild(dots);
+    });
+    </script>
+</body>
+</html>
