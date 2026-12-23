@@ -3116,3 +3116,7 @@ body {
 .cheer-video {
     text-align: center;
 }
+
+/* 主場攻略主標題：折行時也置中，左右留白 */
+.stadium-hero { padding: 0 20px; box-sizing: border-box; text-align: center; }
+.stadium-hero h1, .stadium-hero p { text-wrap: balance; }
