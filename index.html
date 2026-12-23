@@ -116,10 +116,17 @@
         <h2 class="section-title underline">本月賽程 SCHEDULE</h2>
         
         <div class="calendar-wrapper">
-            <img src="images/calendar/unilions-oct.png" alt="2026 October Schedule" class="main-calendar-img">
+            <!-- 月曆由 calendar.js 依 schedule.json 自動產生 -->
+            <div class="cal-toolbar">
+                <h3 class="cal-title" id="cal-title"></h3>
+                <p class="cal-legend"><span class="cal-dot"></span>橘色為主場　<span class="cal-theme-key">主題日　</span><span id="cal-record"></span></p>
+            </div>
+            <div class="cal-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div class="cal-grid mini" id="cal-grid"></div>
+            <div class="cal-detail" id="cal-detail"></div>
             
             <div class="schedule-notice">
-                <p>📍 <strong>10/4 </strong> 本賽季最後一場例行賽</p>
+                <p>📍 <strong>10/5 </strong> 本賽季最後一場例行賽</p>
                 <p>🦁 本季主題日已全部結束，謝謝各位隊友本賽季的照顧</p>
                 <a href="calendar.html" class="read-more">查看其他月份賽程及主題日 &rarr;</a>
             </div>
@@ -377,4 +384,5 @@ document.getElementById('youtube-card').innerHTML = `
         .catch(err => console.error('資料讀取失敗:', err));
 });
     </script>
+    <script src="calendar.js"></script>
 </body> </html>
