@@ -3097,3 +3097,22 @@ body {
     border-color: transparent transparent transparent #fff;
     transform: translate(-40%, -50%);
 }
+
+/* 應援專區：官方播放清單，手機改兩欄避免頁面太長，播放中的影片放大成整排 */
+@media (max-width: 768px) {
+    .video-grid.compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: 14px;
+    }
+
+    .video-grid.compact .video-card h3 { font-size: 0.9rem; }
+
+    .video-grid.compact .video-card:has(iframe) { grid-column: 1 / -1; }
+}
+
+/* 應援專區：區塊標題置中 (桌機) */
+.cheer-section,
+.cheer-video {
+    text-align: center;
+}
