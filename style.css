@@ -786,7 +786,7 @@ div.roster-card:hover .number {
 /* 影片區 (RWD 神奇語法) */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 40px;
     max-width: 1000px;
     margin: 40px auto;
@@ -1432,7 +1432,7 @@ a.ug-card:visited {
     display: inline-block;   /* ✨ 改為 inline-block 才能被 text-align 置中 */
     text-align: center;
     margin-bottom: 50px;
-    padding: 0 15px 10px 15px; /* 增加底部的留白給底線 */
+    padding: 0 0 10px; /* 左右不留白，底線才會跟文字一樣長 */
 
     /* 🎨 置中風格美化：移除左豎線，改用更有「中心感」的底線 */
     position: relative;
@@ -1538,11 +1538,9 @@ a.ug-card:visited {
 
 /* 標題 Debug：解決雙重橘線 */
 .section-title.underline {
-    display: block;
-    text-align: center;
-    border-left: none !important;
-    padding-left: 0 !important;
-    position: relative;
+    display: table;          /* 寬度縮到跟文字一樣，再用 auto margin 置中 */
+    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 40px;
     font-size: 1.8rem;
 }
@@ -1637,13 +1635,6 @@ a {
 
     }
 @media (max-width: 768px) {
-    /* 1. 縮短手機版標題下方的橘色底線 */
-    .section-title.underline::after {
-        width: 60px !important;      /* ✅ 從 120px 縮短為 60px，比例更和諧 */
-        height: 3px !important;      /* ✅ 稍微變細一點，增加精緻感 */
-        bottom: -8px !important;     /* ✅ 稍微往上拉一點，不要離文字太遠 */
-    }
-
     /* 2. 修正標題容器，確保置中感 */
     .section-title {
         letter-spacing: 2px !important; /* 增加一點字距，更有設計感 */
@@ -1715,16 +1706,6 @@ a {
 /* 手機版：自動變回上下堆疊 */
 
 @media (max-width: 768px) {
-    /* 1. 統一修正應援區所有標題的底線 */
-    .section-title::after,
-    .section-title.underline::after {
-        width: 60px !important;      /* ✅ 從滿版縮短為 60px，視覺更集中 */
-        height: 3px !important;      /* 稍微變細，增加高級感 */
-        bottom: -10px !important;    /* 調整與文字的垂直距離 */
-        left: 50% !important;        /* 確保絕對居中 */
-        transform: translateX(-50%) !important;
-    }
-
     /* 2. 針對應援專區標題文字的微調 */
     .section-title {
         font-size: 1.6rem !important; /* 讓字體大小更適合手機閱讀 */
@@ -1759,29 +1740,14 @@ body {
         width: 100% !important; /* 避免 vw 產生的捲軸計算錯誤 */
     }
 
-    /* 2. 徹底封殺標題長線 */
+    /* 2. 標題置中；底線沿用 .section-title 的 border-bottom，長度等於文字 */
     .section-title {
-        border-bottom: none !important; /* ❌ 絕對不准出現全寬邊框線 */
-        border-left: none !important;   /* ❌ 移除桌機版的左豎線 */
-        padding-left: 0 !important;
-        width: 100% !important;
-        display: block !important;
-        text-align: center !important;
-        position: relative !important;
+        display: table !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
         margin-bottom: 40px !important;
     }
 
-    /* 3. 重新定義 60px 精緻短線 */
-    .section-title::after {
-        content: "" !important;         /* 確保線條存在 */
-        display: block !important;
-        width: 768px !important;        /* ✅ 強制縮短為 60px */
-        height: 4px !important;
-        background-color: #ff6600 !important; /* 猛獅橘 */
-        margin: 12px auto 0 auto !important;  /* ✅ 置中關鍵：左右自動 margin */
-        border-radius: 10px !important;
-        position: static !important;    /* 改用 static 避免絕對定位在手機版跑掉 */
-    }
 }
 /* ========================================= */
 /* 🦁 300px 限寬賽前對戰組合卡片              */
@@ -1931,13 +1897,13 @@ body {
 
 .mag-text-wrapper { flex: 1; }
 .mag-cat { color: #ff6600; font-weight: bold; font-size: 0.9rem; letter-spacing: 2px; }
-.mag-text-wrapper h3 { font-size: 2.5rem; margin: 15px 0 30px 0; color: #1a3b5d; position: relative; }
+.mag-text-wrapper h3 { font-size: min(2.5rem, calc((45vw - 80px) / 12)); margin: 15px 0 30px 0; color: #1a3b5d; position: relative; width: fit-content; }
 .mag-text-wrapper h3::after {
     content: '';
     position: absolute;
     bottom: -10px;
     left: 0;
-    width: 60px;
+    width: 100%;             /* 跟標題文字一樣長 */
     height: 4px;
     background: #ff6600;
 }
@@ -1978,13 +1944,8 @@ body {
     }
 
     .mag-text-wrapper h3 {
-        font-size: 1.8rem !important;
-        margin: 10px 0 20px 0 !important;
-    }
-
-    .mag-text-wrapper h3::after {
-        left: 50% !important; /* 橘色裝飾線置中 */
-        transform: translateX(-50%);
+        font-size: min(1.8rem, calc((100vw - 60px) / 12)) !important; /* 最長 12 字，縮到一行放得下 */
+        margin: 10px auto 20px !important;
     }
 
     .mag-text-wrapper p {
@@ -2122,7 +2083,7 @@ body {
 
 .records-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* 三欄排版 */
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); /* 三欄排版 */
     gap: 40px;
     margin-top: 50px;
 }
@@ -2134,6 +2095,7 @@ body {
     padding-bottom: 10px;
     margin-bottom: 20px;
     display: flex;
+    width: fit-content;      /* 底線跟文字一樣長 */
     align-items: center;
     gap: 10px;
 }
@@ -2223,7 +2185,7 @@ body {
 
 .shuttle-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
     gap: 25px;
     max-width: 1200px;
     margin: 40px auto;
@@ -2327,7 +2289,7 @@ body {
 /* 🦁 圖片卡片視覺優化 */
 .guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 30px;
     max-width: 1200px;
     margin: 50px auto;
@@ -2397,10 +2359,9 @@ body {
     text-align: center;
 }
 
-/* 底線只跟文字一樣長：table 會縮到內容寬度，再用 auto margin 置中 */
 .food-header .section-title.underline {
-    display: table;
-    margin: 0 auto 25px;
+    margin-top: 0;
+    margin-bottom: 25px;
 }
 
 .food-intro {
@@ -2653,7 +2614,7 @@ body {
 /* 網格佈局 */
 .credits-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -2677,6 +2638,7 @@ body {
     font-size: 1.1rem;
     margin-bottom: 15px;
     border-bottom: 1px dashed #ccc;
+    width: fit-content;      /* 底線跟文字一樣長 */
     padding-bottom: 10px;
 }
 
@@ -3026,3 +2988,112 @@ body {
 }
 }
 
+
+/* ========================================= */
+/* 標題底線：長標題在手機上固定斷行 / 縮字，    */
+/* 避免自動換行後底線比文字長                  */
+/* ========================================= */
+.mobile-br { display: none; }
+
+@media (max-width: 900px) {
+    .section-title .en-title {
+        display: block;
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-br { display: inline; }
+
+    /* 週報標題（日期區間長度會變動） */
+    #main-title.section-title.underline {
+        font-size: min(1.5rem, calc((100vw - 60px) / 14.5)) !important;
+        letter-spacing: 0 !important;
+    }
+}
+
+/* 小螢幕手機 */
+@media (max-width: 374px) {
+    .section-title,
+    .section-title.underline {
+        font-size: 1.15rem !important;
+        letter-spacing: 1px !important;
+    }
+
+    .info-box h3 { font-size: 1rem; }
+}
+
+/* ========================================= */
+/* 除錯修正                                  */
+/* ========================================= */
+/* 平板：首頁儀表板與新聞卡片改單欄，避免超出畫面、影片被壓扁 */
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 50px;
+    }
+
+    .news-grid-three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 手機：縮小新聞區左右留白，YouTube 影片才有足夠寬度，播放介面不會被切掉 */
+@media (max-width: 768px) {
+    .news-section { padding: 0 16px; }
+    .news-grid-three { padding: 10px 0 !important; }
+}
+
+/* 觸控裝置點一下會卡在 hover 狀態，卡片會一直放大歪掉 */
+@media (hover: none) {
+    .news-card:hover,
+    .news-card:hover .news-image img { transform: none; }
+}
+
+.main-footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 影片封面，首頁與應援專區共用 (點擊後才載入 YouTube) */
+.video-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+}
+
+.video-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    width: 48px;
+    height: 34px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.75);
+    transform: translate(-50%, -50%);
+}
+
+.video-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-style: solid;
+    border-width: 7px 0 7px 12px;
+    border-color: transparent transparent transparent #fff;
+    transform: translate(-40%, -50%);
+}

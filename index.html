@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>統一獅 Uni-Lions 2026</title>
     <link rel="stylesheet" href="style.css">
+    <script src="video-cover.js"></script>
 </head>    
 <body>
 
@@ -108,6 +109,7 @@
         </table>
     </div>👆行動裝置請左右滑動 查看戰績
 </div>
+            </div>
         </div>
     </section>
     <section class="schedule-display-section">
@@ -355,16 +357,14 @@ data.rosterMovement.list.forEach(player => {
             `;
 
             // 3. 渲染右側影片 (確保 video-wrapper 完美包裹 iframe 鎖定 16:9)
+// 先顯示封面圖，點擊後才載入 YouTube 播放器 (video-cover.js)
+const videoId = new URL(data.youtubeVideo.embedUrl).pathname.split('/').pop();
 document.getElementById('youtube-card').innerHTML = `
     <div class="video-wrapper">
-        <iframe 
-            src="${data.youtubeVideo.embedUrl}" 
-            title="YouTube video player" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin" 
-            allowfullscreen>
-        </iframe>
+        <button type="button" class="video-cover" data-embed="${data.youtubeVideo.embedUrl}" aria-label="播放影片：${data.youtubeVideo.title}">
+            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg" alt="">
+            <span class="video-play"></span>
+        </button>
     </div>
     <div class="news-card-content">
         <span class="date">${data.youtubeVideo.date}</span>
