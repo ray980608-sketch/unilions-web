@@ -1,5 +1,5 @@
 // 賽程月曆：賽程頁（calendar.html）和首頁的「本月賽程」共用
-// 賽程改 schedule.json、主題日改 themes.json，兩頁會自動更新
+// 賽程改 data/schedule.json、主題日改 data/themes.json，兩頁會自動更新
 (() => {
 const LIONS = '統一獅';
 const WEEK = '日一二三四五六';
@@ -147,7 +147,7 @@ $('theme-dialog').addEventListener('click', e => {
 
 async function loadCalendar() {
     try {
-        const [s, t] = await Promise.all(['schedule.json', 'themes.json'].map(async f => {
+        const [s, t] = await Promise.all(['data/schedule.json', 'data/themes.json'].map(async f => {
             const r = await fetch(f);
             if (!r.ok) throw new Error('找不到 ' + f);
             return r.json();
@@ -172,6 +172,7 @@ async function loadCalendar() {
         $('cal-tabs').innerHTML = months.map(m => `<button type="button" class="tab-button" data-tab="${m}">${Number(m.slice(5))}月</button>`).join('')
             + '<button type="button" class="tab-button" data-tab="theme">主題日</button>';
         renderThemes();
+        $('cal-year').textContent = months[0].slice(0, 4);
         // 賽程頁：球季中直接停在當月，其他時間停在第一個月
         openTab(months.includes(current) ? current : months[0]);
     } catch (error) {

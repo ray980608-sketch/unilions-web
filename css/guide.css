@@ -1,0 +1,292 @@
+/* 美食地圖 guide.html */
+
+/* 🦁 圖片卡片視覺優化 */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.guide-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden; /* 確保圖片圓角 */
+    border: 1px solid #eee;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.card-img-wrapper {
+    position: relative;
+    height: 200px; /* 固定高度，讓排版整齊 */
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 確保照片不會變形 */
+    transition: 0.5s ease;
+}
+
+.guide-card:hover .card-img {
+    transform: scale(1.1); /* 懸浮時照片微放大 */
+}
+
+.img-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 102, 0, 0.9); /* 猛獅橘半透明 */
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.tip-card {
+    border: 2px solid #ff6600;
+}
+
+/* 🍗 亞太美食地圖 (guide.html) */
+.food-header {
+    max-width: 1000px;
+    margin: 60px auto 0;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.food-header .section-title.underline {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.food-intro {
+    color: #555;
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto 30px;
+}
+
+.food-map {
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+.food-map img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.food-map figcaption {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+.food-main {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+}
+
+.food-zone-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 60px 0 0;
+    padding-left: 14px;
+    border-left: 6px solid #ff6600;
+    font-size: 1.5rem;
+    color: #1a3b5d;
+}
+
+.food-zone-title span {
+    background: #1a3b5d;
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.food-grid {
+    margin: 25px 0 0;
+    padding: 0;
+}
+
+.food-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card .card-img-wrapper {
+    background: #f1f1f1;
+}
+
+/* 同一張卡片的多張照片疊在一起，只顯示 is-active 那張 */
+.food-card .card-img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.food-card .card-img.is-active {
+    opacity: 1;
+}
+
+.food-card .food-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a3b5d, #2f5f8f);
+}
+
+.food-noimg-text {
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+}
+
+.food-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.food-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+}
+
+.food-dots button.is-active {
+    background: #ff6600;
+}
+
+.food-cat {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #ff6600;
+    letter-spacing: 1px;
+}
+
+.food-card h3 {
+    margin: 6px 0 12px;
+    color: #1a3b5d;
+}
+
+.food-note {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #888;
+    margin: 10px 0 6px;
+}
+
+.food-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.food-items li {
+    background: #fff4e6;
+    color: #8a4b00;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.food-pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed #eee;
+}
+
+.food-pay::before {
+    content: "💳";
+    margin-right: 2px;
+}
+
+.food-pay span {
+    font-size: 0.75rem;
+    color: #1a3b5d;
+    border: 1px solid #c9d6e3;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.food-card .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card .food-pay {
+    margin-top: auto;
+}
+
+.food-card.tip-card .guide-list {
+    padding-left: 0;
+    list-style: none;
+    line-height: 1.8;
+}
+
+.food-source {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.food-source a {
+    color: #ff6600;
+}
+
+.unilions-food {
+    height: 500px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/unilions_foods.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+    .food-zone-title {
+        font-size: 1.25rem;
+        margin-top: 45px;
+    }
+
+    .food-header {
+        margin-top: 40px;
+    }
+}

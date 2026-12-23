@@ -1,0 +1,235 @@
+/* 應援專區 cheer.html */
+
+/* 📣 應援專區 (Cheer Zone) 樣式 */
+/* 應援主視覺 */
+.cheer-hero {
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/unigirls.jpg'); /* 記得找一張全場橘海的照片 */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 60px;
+}
+
+.cheer-hero h1 {
+    font-size: 4rem;
+    margin: 0;
+    text-shadow: 0 5px 15px rgba(255, 102, 0, 0.8);
+    font-style: italic;
+}
+
+/* 團長區 */
+.leaders-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.leader-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* 圓形頭像 */
+    overflow: hidden;
+    margin: 0 auto 20px auto;
+    border: 5px solid #ff6600;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.leader-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leader-card:hover .leader-photo {
+    transform: scale(1.1) rotate(5deg); /* 滑鼠移過去會轉一下 */
+}
+
+/* Uni-Girls 區 */
+.ug-bg {
+    background-color: #fff5e6; /* 淡橘色背景 */
+    padding-bottom: 60px;
+}
+
+/* 影片區 (RWD 神奇語法) */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cheer-video {
+    background-color: #fff5e6; /* 淡橘色背景 */
+    padding-bottom: 60px;
+}
+
+.video-card {
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.video-card h3 {
+    padding: 10px;
+    margin: 0;
+}
+
+/* 讓變成連結的卡片保持原本樣式 */
+.leader-card {
+    text-align: center;
+    width: 250px;
+    text-decoration: none; /* 去除底線 */
+    color: inherit; /* 文字顏色跟隨原本設定，不要變藍色 */
+    display: flex; /* 保持原本的排版屬性 */
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer; /* 滑鼠移上去變手指 */
+}
+
+/* 滑鼠移上去的特效 (可選) */
+.leader-card:hover {
+    transform: translateY(-5px); /* 微微浮起 */
+    transition: 0.3s;
+}
+
+/* 確保當 leader-card 變成連結(a)時，依然保持塊狀特性 */
+a.leader-card {
+    display: flex; /* 讓內部的圖片文字垂直排列 */
+    flex-direction: column;
+    align-items: center; /* 內容置中 */
+    width: 250px; /* ⚠️ 關鍵：強制限制寬度，不然它可能會佔滿整行 */
+    text-decoration: none; /* 去除底線 */
+    color: inherit; /* 顏色繼承 */
+}
+
+/* 調整名字 (h3) 的距離 */
+.leader-card h3 {
+    margin-bottom: 5px; /* 原本距離很大，改小成 5px */
+    margin-top: 10px; /* 稍微跟照片保持一點距離 */
+    color: #333; /* 確保名字是深黑色 */
+    font-size: 1.5rem; /* 字體大小 */
+}
+
+/* 調整 Hashtag (p) 的距離 */
+.leader-card p {
+    margin-top: 0; /* 把上方的距離歸零，這樣就會貼著名字了 */
+    color: #888; /* (建議) 讓 Hashtag 顏色稍微淡一點，比較有層次感 */
+    font-size: 0.95rem; /* (建議) 字體比名字小一點點 */
+    font-weight: bold; /* (建議) 加粗一點 */
+}
+
+/* 找到這一段，加入 flex: 1; */
+/* 確保外框是網格排列，而不是 Flex */
+.ug-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 30px !important;
+    max-width: 1000px !important;
+    margin: 40px auto !important;
+    padding: 0 40px !important; /* 左右留白 */
+    box-sizing: border-box !important;
+}
+
+/* 卡片本體設定 */
+.ug-card {
+    text-align: center;
+    background: white !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+    text-decoration: none !important; /* ❌ 殺掉藍色底線 */
+    display: block !important; /* 讓它變成塊狀元素 */
+    transition: transform 0.3s !important;
+}
+
+/* 滑鼠移上去稍微浮起來 */
+.ug-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+/* 圖片設定 */
+.ug-card img {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    height: auto !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+/* 針對外層的連結卡片 (a標籤) */
+a.ug-card {
+    text-decoration: none; /* 去除底線 */
+    border: none !important; /* ❌ 絕對不准有邊框 */
+    outline: none !important; /* ❌ 絕對不准有外框 */
+    display: block !important; /* 保持塊狀 */
+}
+
+/* 名字設定 (去除底線 + 橘色字) */
+/* 針對裡面的名字 (h3標籤) */
+.ug-card h3 {
+    margin: 15px 0 !important;
+    font-size: 1.2rem !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    text-decoration: none !important; /* ❌ 雙重保險，文字本身也不准有線 */
+    border-bottom: none !important; /* ❌ 也不准用邊框畫線 */
+    color: #ff6600 !important; /* ⭕️ 只要保留橘色字體就好 */
+    display: block !important;
+    margin-top: 10px !important;
+}
+
+/* 針對滑鼠移上去的時候 (Hover) */
+a.ug-card:hover,
+a.ug-card:active,
+a.ug-card:visited {
+    text-decoration: none !important; /* ❌ 任何狀態下都不准出現線 */
+    color: inherit !important;
+}
+
+/* 應援專區：區塊標題置中 (桌機) */
+.cheer-section,
+.cheer-video {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .ug-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important; /* 強制兩欄 */
+        gap: 15px !important;
+        padding: 0 20px !important;
+    }
+
+    /* 確保名字不要有底線 */
+    .ug-card h3 {
+        border: none !important;
+    }
+
+    .video-grid.compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: 14px;
+    }
+
+    .video-grid.compact .video-card h3 {
+        font-size: 0.9rem;
+    }
+
+    .video-grid.compact .video-card:has(iframe) {
+        grid-column: 1 / -1;
+    }
+}

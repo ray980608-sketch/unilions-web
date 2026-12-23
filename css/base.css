@@ -1,0 +1,228 @@
+/* 全站基礎：重置、共用標題、跨頁共用的小元件（每一頁都載入） */
+
+/* 全站基礎設定 */
+html {
+    scroll-behavior: smooth; /* 讓按鈕點擊後有絲滑滾動效果 */
+}
+
+/* 分類標題 */
+.category-title {
+    max-width: 1200px;
+    margin: 60px auto 30px auto;
+    padding-left: 20px;
+    font-size: 28px;
+    color: #333;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-left: 8px solid #ff6600;
+    line-height: 1;
+    scroll-margin-top: 120px;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid #eee;
+}
+
+.hero-content {
+    z-index: 2;
+    padding: 0 0 60px 80px;
+    text-align: left;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    margin: 0;
+    font-style: italic;
+    line-height: 1;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    border-left: 8px solid #ff6600;
+    padding-left: 20px;
+}
+
+.hero-content p {
+    font-size: 24px;
+    color: #ddd;
+    margin: 20px 0 30px 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.info-box h3 {
+    color: #ff6600;
+    border-bottom: 2px solid #ff6600;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.info-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-box li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.info-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* 🍊 統一獅風格標題 (帶有橘色豎線) */
+/* 設定標題文字本體 */
+.section-title {
+    padding-left: 25px; /* 在左邊留一點空間給橘色線，不要黏在一起 */
+    font-weight: bold; /* 粗體 */
+    display: inline-block; /* ✨ 改為 inline-block 才能被 text-align 置中 */
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 0 10px; /* 左右不留白，底線才會跟文字一樣長 */
+    position: relative;
+    border-left: none;
+    border-bottom: 5px solid #ff6600;
+    font-size: 2.2rem;
+    color: #333;
+    text-transform: uppercase;
+}
+
+/* 標題 Debug：解決雙重橘線 */
+.section-title.underline {
+    display: table; /* 寬度縮到跟文字一樣，再用 auto margin 置中 */
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 40px;
+    font-size: 1.8rem;
+}
+
+/* 🦁 全站超連結格式重置 */
+a {
+    text-decoration: none !important; /* ✅ 強制移除所有底線 */
+    color: inherit; /* 讓連結顏色繼承父層文字顏色 */
+}
+
+/* 針對新聞內的清單美化 */
+.info-box ul li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+body {
+    background-color: #f5f5f5;
+    font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+    margin: 0;
+    display: block;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.stat-label {
+    color: #888;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* 標題底線：長標題在手機上固定斷行 / 縮字， */
+/* 避免自動換行後底線比文字長 */
+.mobile-br {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .section-title .en-title {
+        display: block;
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 文字內容區塊：優化手機排版 */
+    .hero-content {
+        padding: 0 0 10px 20px !important; /* 縮減留白，對齊左側與下方 */
+        max-width: 100% !important;
+        text-align: left !important;
+    }
+
+    .hero-content p {
+        font-size: 1rem !important; /* 縮小副標題 */
+        margin: 1px 0 20px 10px !important;
+        letter-spacing: 1px;
+    }
+
+    /* 標題與副標題：縮小字體以適應窄螢幕 */
+    .hero-content h1 {
+        font-size: 33px !important; /* 縮小標題字體 */
+        line-height: 30px;
+        margin-bottom: 10px;
+        font-size: 3rem;
+    }
+
+    .card-info {
+        padding: 10px !important; /* 資訊區的留白也縮小 */
+    }
+
+    /* 標題與間距微調 */
+    .section-title.underline {
+        font-size: 1.5rem !important;
+        margin-bottom: 25px !important;
+    }
+
+    /* 殺掉導致白邊的 100vw，改用更穩定的 100% */
+    body,
+    html {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    /* 修正標題容器，確保置中感 */
+    /* 針對應援專區標題文字的微調 */
+    /* 標題置中；底線沿用 .section-title 的 border-bottom，長度等於文字 */
+    .section-title {
+        letter-spacing: 2px !important; /* 增加一點字距，更有設計感 */
+        font-size: 1.6rem !important; /* 讓字體大小更適合手機閱讀 */
+        display: table !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-bottom: 40px !important;
+    }
+
+    /* 數據盒子：平分寬度 */
+    .stat-box {
+        flex: 1;
+        text-align: center;
+    }
+
+    /* 文字標籤：微調字體大小與間距 */
+    .stat-label {
+        font-size: 0.75rem !important; /* 標籤變細小一點 */
+        letter-spacing: 1px !important; /* 縮減字距 */
+        white-space: nowrap; /* ❌ 絕對不准換行，保持單行美感 */
+    }
+
+    .mobile-br {
+        display: inline;
+    }
+}
+
+@media (max-width: 374px) {
+    .section-title,
+    .section-title.underline {
+        font-size: 1.15rem !important;
+        letter-spacing: 1px !important;
+    }
+
+    .info-box h3 {
+        font-size: 1rem;
+    }
+}

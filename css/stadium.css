@@ -1,0 +1,189 @@
+/* 主場攻略 stadium.html */
+
+.stadium-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* 交通卡片排版 */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* 停車表格樣式 */
+.parking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.parking-table th,
+.parking-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.parking-table th {
+    background-color: #f5f5f5;
+}
+
+/* 🏟️ 地圖容器修正 */
+.map-wrapper {
+    width: 100%;
+    max-width: 1000px; /* 限制最大寬度，避免電腦版太寬 */
+    margin: 0 auto; /* 置中 */
+    border-radius: 20px;
+    overflow: hidden; /* 確保地圖邊角也是圓的 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+.map-wrapper iframe {
+    display: block; /* 消除圖片/框架下方的微小間隙 */
+}
+
+/* 確保 stadium-section 不會誤套用其他的 grid 排版 */
+/* 🏟️ 亞太主場：全區塊置中佈局修正 */
+.stadium-section {
+    display: block !important;
+    margin-bottom: 60px;
+    text-align: center; /* ✨ 讓標題與內容水平置中 */
+    width: 100%;
+    max-width: 1200px; /* 稍微放大寬度，讓置中更有氣勢 */
+    margin: 0 auto 100px auto;
+    padding: 0 20px; /* 給予左右呼吸空間 */
+    box-sizing: border-box;
+}
+
+/* 🦁 球場規格區塊 (垂直條狀版) */
+.stadium-specs-section {
+    max-width: 800px; /* 寬度稍微收窄，增加閱讀集中度 */
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.specs-list {
+    display: flex;
+    flex-direction: column; /* ✅ 強制垂直排列 */
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.spec-bar {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between; /* 標籤靠左，數值靠右 */
+    align-items: center;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: 0.3s ease;
+}
+
+.spec-bar:hover {
+    border-color: #ff6600;
+    transform: translateX(10px); /* 滑鼠移上去稍微往右推，增加動感 */
+}
+
+/* 高亮顯示總容量 */
+.spec-bar.highlight {
+    background-color: #fdf1e7;
+    border-left: 8px;
+}
+
+.spec-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.spec-icon {
+    font-size: 1.5rem;
+}
+
+.label-text {
+    font-weight: bold;
+    color: #888;
+    font-size: 0.95rem;
+}
+
+.spec-value {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #1a3b5d; /* 深藍配色 */
+    font-family: 'Arial', sans-serif;
+}
+
+/* 🦁 猛獅接駁跳轉按鈕樣式 */
+.shuttle-link-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background-color: #ff6600; /* 猛獅橘 */
+    color: white;
+    text-decoration: none;
+    border-radius: 50px; /* 圓角膠囊狀，呼應你之前的設計邏輯 */
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 2px solid #ff6600;
+}
+
+.shuttle-link-btn:hover {
+    background-color: white;
+    color: #ff6600;
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+    transform: translateY(-3px); /* 輕微浮起感 */
+}
+
+/* 🏟️ 亞太主場頁面專屬樣式 */
+/* 主場攻略主標題：折行時也置中，左右留白 */
+.stadium-hero {
+    height: 500px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/ASIA-PACIFIC.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 60px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.stadium-hero h1,
+.stadium-hero p {
+    text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+    /* 🏟️ 亞太主場：交通資訊方塊改為一欄一列 */
+    .info-grid {
+        grid-template-columns: 1fr !important; /* 強制變回單欄 */
+        gap: 20px !important; /* 手機版間距稍微縮小 */
+    }
+
+    .spec-bar {
+        padding: 15px 20px;
+        flex-direction: column; /* 手機版如果還是太擠，就連標籤數值也變上下排 */
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .spec-bar:hover {
+        transform: none; /* 手機版不執行右推動畫 */
+    }
+
+    .spec-value {
+        font-size: 1.1rem;
+        padding-left: 40px; /* 對齊圖標後的文字 */
+    }
+}

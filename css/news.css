@@ -1,0 +1,141 @@
+/* 新聞內頁 news/ */
+
+/* 📄 新聞內頁 (news1.html) 專用樣式 */
+.news-detail-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.8s ease; /* 讓內容優雅地出現 */
+}
+
+.schedule-display {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.schedule-img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px; /* 圓角 */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15); /* 漂亮的深陰影 */
+    border: 1px solid #eee;
+}
+
+/* 新聞內頁專屬美化 */
+.news-header {
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 100px; /* 避開 navbar */
+}
+
+.category-tag {
+    background: #ff6600;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.news-meta {
+    color: #888;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+.news-meta span {
+    margin: 0 10px;
+}
+
+.news-body-content {
+    line-height: 2;
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+}
+
+.news-body-content p {
+    margin-bottom: 25px;
+}
+
+.orange-text {
+    color: #ff6600;
+    font-weight: bold;
+}
+
+.category-title {
+    color: #1a3b5d;
+    margin: 30px 0 15px 0;
+    border-bottom: 2px solid #eee;
+    border-left: none;
+    padding: 0 0 5px;
+    width: fit-content;
+}
+
+.game-item {
+    margin-bottom: 25px;
+    border-left: 4px solid #ff6600;
+    padding-left: 15px;
+}
+
+.game-header {
+    font-weight: bold;
+    color: #1a3b5d;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.game-details {
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.video-btn {
+    display: inline-block;
+    color: #ff6600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid #ff6600;
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.video-btn:hover {
+    background: #ff6600;
+    color: #fff;
+}
+
+.schedule-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.highlight-event {
+    color: #ff6600;
+    font-weight: 800;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.hash-tag {
+    color: #888;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    /* 週報標題（日期區間長度會變動） */
+    #main-title.section-title.underline {
+        font-size: min(1.5rem, calc((100vw - 60px) / 14.5)) !important;
+        letter-spacing: 0 !important;
+    }
+}

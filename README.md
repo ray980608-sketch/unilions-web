@@ -1,26 +1,66 @@
 # 一號隊友：統一獅球迷網站
 
-此專案是以球迷視角製作的統一獅非官方網站，使用原生 HTML、CSS、JavaScript 與 JSON，沒有前端框架或建置程序。頁面與素材目前以相對路徑互相連結；整理時應先維持既有網址與資料夾位置，避免搬檔後連結失效。
+以球迷視角製作的統一獅非官方網站，使用原生 HTML、CSS、JavaScript 與 JSON，沒有框架，也不需要建置。
 
 ## 專案地圖
 
-- 根目錄 HTML：首頁 `index.html`、賽程月曆 `calendar.html`、球隊歷史 `history.html`、球員名單 `roster.html`、主場攻略 `stadium.html`、接駁資訊 `shuttle.html`、球場美食 `guide.html`、應援專區 `cheer.html`、網站故事 `story.html`、資料來源 `credits.html` 等。
-- `player/`：球員個人介紹；`player/pitcher/`：投手個人介紹。
-- `cheerlions/`：Uni-Girls 與應援人物的個人頁；共用樣式為 `profile-soft.css`（faye / mina / se7en / yuki）與 `profile-classic.css`（daping / york）。
-- `news/`：新聞內頁與週報資料。
-- `images/`：全站圖片；其下再依球員、應援、歷史、月曆等用途分類。
-- `style.css`：多數頁面共用的全站樣式與各頁專用樣式。
-- `.vscode/`：VS Code 專案設定。
+| 位置 | 內容 |
+|---|---|
+| 根目錄 `*.html` | 首頁、賽程、歷史、名單、主場、接駁、美食、應援、製作理念、資料來源 |
+| `player/`、`player/pitcher/`、`player/coach/` | 野手、投手、教練個人頁 |
+| `cheerlions/` | Uni-Girls 與應援人物個人頁 |
+| `news/` | 新聞內頁 |
+| `css/` | 樣式，依頁面拆開 |
+| `js/` | 程式，依功能拆開 |
+| `data/` | 會更新的資料（賽程、戰績、主題日、首頁焦點、週報） |
+| `images/` | 圖片 |
 
-## 首頁資料流
+## 要改什麼，去哪裡改
 
-- `schedule.json`：首頁比賽卡片讀取的賽程資料。
-- `standings.json`：首頁戰績表資料；JavaScript 依勝敗場計算勝率與勝差。
-- `home_focus.json`：球員異動、週報摘要和 YouTube 影片資料。
-- `images/calendar/`：月曆頁與首頁展示的賽程圖片。
+| 想改的東西 | 檔案 |
+|---|---|
+| 導覽列選單、頁尾連結、頁尾的年份（全站一起變） | `js/layout.js` |
+| 賽程、比分、延賽 | `data/schedule.json` |
+| 主題日 | `data/themes.json` |
+| 戰績表 | `data/standings.json`（勝率與勝差會自動計算） |
+| 首頁球員異動、週報、影片 | `data/home_focus.json` |
+| 週報內頁 | `data/weekly_news.json` |
+| 全站共用的標題、字型、小元件樣式 | `css/base.css` |
+| 導覽列與頁尾樣式 | `css/layout.css` |
+| 單一頁面的樣式 | `css/` 裡同名的檔案，例如 `roster.html` 對應 `css/roster.css` |
+| 所有球員、教練個人頁的樣式 | `css/profile.css` |
 
-這些資料目前是專案內的靜態檔案，不會自動從 CPBL 更新。修改賽程、戰績或球員資訊時，應以 CPBL 或球團最新公告核對後再更新。
+跨頁共用的模組：`calendar`（賽程頁、首頁）、`video` 與 `js/video-cover.js`（應援專區、首頁）。
 
-## 球員頁頁尾
+### 賽程資料欄位
 
-球員個人頁使用與首頁相同的 `main-footer` 內容。因球員頁分在不同深度的資料夾，圖片與站內連結會使用相對應的 `../` 或 `../../` 路徑；新增球員頁時請沿用該頁所在資料夾的相對路徑深度。
+- 比賽結束後加上 `"awayScore"`、`"homeScore"`，月曆會自動算出勝敗。
+- 狀況用 `"status"`：`延賽`、`保留`、`補賽`。補賽沿用原本的場次編號，另外新增一筆。
+
+## 新增頁面
+
+每一頁的基本架構如下。放在子資料夾時，`css/` 和 `js/` 前面要加 `../`，`player/pitcher/` 這種兩層的要加 `../../`；導覽列和頁尾裡的連結會自動算好。
+
+```html
+<head>
+    ...
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/這一頁的樣式.css">
+    <script src="js/layout.js"></script>
+</head>
+<body>
+    <site-header active="roster"></site-header>
+    ...內容...
+    <site-footer></site-footer>
+</body>
+```
+
+`active` 是要亮起來的選單：`home`、`history`、`stadium`、`roster`、`cheer`，不寫就都不亮。
+
+新增球員最快的方式：複製一個現有的個人頁，換掉內容，再到 `roster.html` 加上卡片。
+
+## 注意
+
+- 首頁、賽程頁、週報要用 Live Server 或上傳後的網址開啟；直接點兩下檔案，瀏覽器會擋下 JSON 資料。
+- 資料是靜態檔案，不會自動更新。修改賽程、戰績或球員資訊前，請先核對 CPBL 或球團的最新公告。

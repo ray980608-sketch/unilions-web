@@ -1,0 +1,702 @@
+/* 首頁 index.html */
+
+/* 首頁 (index.html) 專用樣式 */
+.hero-banner {
+    width: 100%;
+    height: 700px;
+    background-image: url('../images/unilions-2026.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    margin-top: 60px;
+    position: relative;
+}
+
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    z-index: 1;
+}
+
+.news-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+}
+
+/* 滑鼠移上去的互動 */
+.news-card:hover {
+    border-color: #ff6600;
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    z-index: 2;
+    cursor: pointer;
+}
+
+.news-card-content {
+    padding: 25px;
+}
+
+.news-card .date {
+    color: #999;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.news-card h3 {
+    font-size: 20px;
+    margin: 0 0 15px 0;
+    color: #222;
+}
+
+.news-card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.read-more {
+    text-decoration: none;
+    color: #ff6600;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 把動畫套用到按鈕上 */
+.cta-button {
+    margin-left: 20px;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    animation: heartbeat 1s infinite;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* 滑鼠移上去的時候 (Hover) */
+.cta-button:hover {
+    animation: none; /* 滑鼠移上去就暫停心跳，專注變色 */
+    background-color: #ffcc00; /* 變成亮黃色 */
+    color: #000; /*文字變黑*/
+    transform: scale(1.1) rotate(-3deg); /* 放大並稍微歪一點點，很俏皮 */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* 浮起來的陰影 */
+}
+
+/* 滑鼠按下去的時候 (Click) */
+.cta-button:active {
+    transform: scale(0.95); /* 稍微縮下去，有按壓感 */
+}
+
+/* 表格容器 */
+.table-container {
+    max-width: 900px; /* 限制最大寬度，比較好讀 */
+    margin: 0 auto; /* 置中 */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* 整個表格浮起來 */
+    border-radius: 10px; /* 圓角 */
+    overflow: hidden; /* 切掉超出的圓角 */
+}
+
+/* 賽季標題條 (深灰色那條) */
+.season-header {
+    background: linear-gradient(to bottom, #4a4a4a, #333); /* 深灰漸層 */
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 表格本體設定 */
+.standings-table {
+    width: 100%;
+    border-collapse: collapse; /* 格線合併，不要有空隙 */
+    font-size: 1rem;
+}
+
+/* 表頭 (排名、球隊...) */
+.standings-table thead tr {
+    background-color: #222; /* 更深一點的黑 */
+    color: white;
+}
+
+.standings-table th {
+    padding: 12px;
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #ccc; /* 淺灰色字 */
+}
+
+/* 表格內容格子 */
+.standings-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee; /* 每一行下面有灰線 */
+    color: #333;
+    font-weight: bold; /* 數字粗體比較清楚 */
+}
+
+/* 排名數字特別大一點 */
+.rank-num {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.4rem;
+    font-style: italic; /* 斜體更有速度感 */
+    color: #555;
+}
+
+/* 球隊名稱與Logo對齊 */
+.team-name {
+    display: flex;
+    align-items: center; /* 垂直置中 */
+    justify-content: center; /* 水平置中 */
+    gap: 10px; /* 圖片跟文字的距離 */
+}
+
+.team-icon {
+    width: 30px; /* Logo 大小控制 */
+    height: auto;
+}
+
+/* 🦁 統一獅專屬高亮區 (Highlight) */
+.standings-table tr.highlight {
+    background-color: #fff5e6; /* 淡淡的橘色背景 */
+}
+
+.standings-table tr.highlight td {
+    color: #ff6600; /* 全部文字變橘色 */
+    border-bottom: 2px solid #ff6600; /* 下底線變橘色 */
+}
+
+/* 滑鼠移上去的效果 */
+.standings-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.standings-table tbody tr.highlight:hover {
+    background-color: #ffe0cc; /* 統一獅那行移上去更橘 */
+}
+
+/* 右側：戰績表修正 */
+.standings-mini {
+    margin: 0 !important; /* 移除原本表格的置中 margin */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 📅 首頁賽程表專屬樣式 */
+.schedule-display-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.calendar-wrapper {
+    background-color: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.calendar-wrapper:hover {
+    box-shadow: 0 15px 50px rgba(255, 102, 0, 0.1);
+}
+
+/* 下方提醒文字 */
+.schedule-notice {
+    background-color: #fdf1e7; /* 奶油色，呼應本日比賽卡片 */
+    padding: 20px;
+    border-radius: 15px;
+    text-align: left;
+    border-left: 6px solid #ff6600;
+}
+
+.schedule-notice p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.dashboard-centered-wrapper {
+    max-width: 1100px; /* 統一全站對齊線 */
+    margin: 0 auto; /* 絕對置中 */
+    padding: 0 50px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 100px;
+    align-items: center;
+    margin-top: 100px;
+}
+
+/* 📸 新聞卡片封面照樣式 */
+.news-image {
+    width: 100%;
+    height: 220px; /* 固定高度，讓三張卡片看起來一樣整齊 */
+    overflow: hidden;
+}
+
+.news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ✨ 關鍵：確保照片填滿但不變形 */
+    object-position: center; /* 照片置中對齊 */
+    border-radius: 20px 20px 0 0; /* ✅ 配合卡片圓角，只圓上面 */
+    transition: transform 0.5s ease;
+}
+
+/* 互動特效：滑鼠移上去照片會微微放大 */
+.news-card:hover .news-image img {
+    transform: scale(1.1);
+}
+
+/* 🦁 300px 限寬賽前對戰組合卡片 */
+.matchup-ticket-v6 {
+    width: 100%;
+    max-width: 300px; /* ✅ 嚴格遵守左右配比，絕不爆開 */
+    background-color: #fdf1e7; /* 奶油色底 */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 20px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    margin: 0 auto;
+}
+
+.m-header-v6 {
+    background-color: #1a3b5d; /* 深藍頂條 */
+    color: white;
+    padding: 20px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.m-id-tag {
+    background: #ff6600; /* 猛獅橘 */
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.m-content-v6 {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 60px 10px;
+    background: white;
+}
+
+.m-logo-v6 {
+    height: 90px; /* 300px 寬度下的黃金比例 */
+    width: auto;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.team-v6 {
+    text-align: center;
+}
+
+.side-v6 {
+    font-size: 20px;
+    color: #999;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.vs-txt-v6 {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    color: #333;
+    display: block;
+}
+
+.time-v6 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ff6600;
+}
+
+.m-footer-v6 {
+    padding: 15px;
+    text-align: center;
+}
+
+.venue-v6 {
+    font-size: 0.9rem;
+    color: #444;
+    font-weight: bold;
+    margin-bottom: 50px;
+}
+
+/* 前往 CPBLTV 觀看按鈕 */
+.watch-now-btn {
+    display: block;
+    background-color: #ff6600;
+    color: white !important;
+    padding: 10px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    text-decoration: none !important;
+}
+
+.watch-now-btn:hover {
+    background-color: #000;
+    transform: translateY(-3px);
+}
+
+/* 新聞卡片樣式修正 */
+.news-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 100% !important; /* ✅ 改成 100%，由 Grid 決定寬度 */
+    max-width: 450px; /* ✅ 設定最大寬度，避免在大螢幕上長太胖 */
+    margin: 0 auto; /* 確保卡片在格子裡置中 */
+    overflow: hidden;
+    text-align: left;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.calendar-wrapper .cal-grid {
+    margin-bottom: 25px;
+}
+
+.cal-theme-key {
+    display: none;
+}
+
+/* 確保三欄完美並排 */
+.news-grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 強制平分三欄 */
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    align-items: stretch; /* 確保三張卡片高度被拉到一樣高 */
+}
+
+/* 欄位一外框，維持跟其他卡片一模一樣的基底 */
+.border-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.board-title {
+    font-size: 1.4rem;
+    color: #1a3b5d;
+    margin: 10px 0 20px 0;
+    font-weight: bold;
+}
+
+.movement-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 還原截圖中精緻的直式橫列 */
+.movement-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f9f9f9; /* 淺灰底色 */
+    border-radius: 6px;
+    border-left: 4px solid #ff6600; /* 橘色邊條 */
+}
+
+.p-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.p-status {
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+.badge-up {
+    color: #ff6600;
+    background: #fdf2e9;
+}
+
+.badge-down {
+    color: #666;
+    background: #eeeeee;
+}
+
+/* 賽季結束公告 */
+.season-end {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+    background: #eee;
+}
+
+.season-end p {
+    margin-top: 10px;
+    color: #1a3b5d;
+}
+
+.season-end .season-end-title {
+    margin-top: 1em;
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);   /* 原始大小 */
+        box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); /* 橘色光暈 */
+    }
+    70% {
+        transform: scale(1.05); /* 稍微變大 5% */
+        box-shadow: 0 0 20px 10px rgba(255, 102, 0, 0); /* 光暈散開並消失 */
+    }
+    100% {
+        transform: scale(1);   /* 回復原狀 */
+        box-shadow: 0 0 0 0 rgba(255, 102, 0, 0);
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 50px;
+    }
+
+    .news-grid-three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* 修正 Banner：高度縮減並讓內容對齊底部 */
+    .hero-banner {
+        height: 350px !important; /* ✅ 維持橫向比例的高（可依喜好調整 300-400px） */
+        display: flex !important;
+        align-items: flex-end !important; /* 🎯 關鍵：將文字對齊照片底部 */
+        justify-content: flex-start !important;
+        padding-bottom: 15px !important; /* 留一點底邊距離，不要完全黏在邊緣 */
+    }
+
+    /* 按鈕：調整至手機舒適點擊的大小 */
+    .cta-button {
+        padding: 10px 30px !important;
+        font-size: 16px !important;
+        margin-left: 10px !important;
+    }
+
+    .calendar-wrapper {
+        padding: 15px;
+    }
+
+    .schedule-notice p {
+        font-size: 0.95rem;
+    }
+
+    /* 直播卡片：在手機上寬度全滿 */
+    .dashboard-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto;
+        border-radius: 10px;
+    }
+
+    /* 儀表板：從並排變為上下堆疊 */
+    .dashboard-grid {
+        border-radius: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 30px !important;
+    }
+
+    /* 戰績表：解決「爆出去」的問題 (橫向捲動) */
+    /* 戰績表：橫向捲動 + 寬度對齊 */
+    .table-container {
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch; /* 讓手機滑動更順暢 */
+        display: block !important;
+        width: 95% !important; /* 寬度跟直播區對齊 */
+        margin: 0 auto !important;
+        overflow-x: auto !important;
+        border-radius: 10px;
+    }
+
+    .standings-table {
+        font-size: 0.9rem !important; /* 字體稍微縮小 */
+        min-width: 600px !important; /* 確保表格內容不擠壓 */
+    }
+
+    /* 首頁：維持小月曆，格子只放日期和隊徽，點選後在下方看詳情 */
+    .calendar-wrapper .cal-toolbar {
+        gap: 4px 12px;
+        margin-bottom: 10px;
+    }
+
+    .calendar-wrapper .cal-week {
+        display: grid;
+        gap: 3px;
+        margin-bottom: 3px;
+        padding: 5px 0;
+        font-size: 0.8rem;
+    }
+
+    .calendar-wrapper .cal-grid.mini {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 3px;
+        margin-bottom: 10px;
+    }
+
+    .cal-grid.mini .cal-day {
+        position: relative;
+        display: flex;
+        gap: 0;
+        height: 48px;
+        padding: 3px 1px;
+        box-sizing: border-box;
+        border-width: 1px;
+        border-radius: 6px;
+    }
+
+    .cal-grid.mini .cal-day.blank {
+        visibility: hidden;
+    }
+
+    .cal-grid.mini .cal-day.home {
+        background: #ffe3d1;
+        border-color: #ff6600;
+    }
+
+    .cal-grid.mini .cal-date {
+        font-size: 0.7rem;
+        line-height: 1.1;
+    }
+
+    .cal-grid.mini :is(.cal-m, .cal-w, .cal-info, .cal-theme) {
+        display: none;
+    }
+
+    .cal-grid.mini .cal-logo {
+        width: 100%;
+        max-width: 34px;
+        height: 28px;
+        margin: auto;
+    }
+
+    /* 主題日：左上角的深色圓點 */
+    .cal-grid.mini .themed::before,
+    .cal-theme-key::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #222;
+    }
+
+    .cal-grid.mini .themed::before {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+    }
+
+    .cal-theme-key {
+        display: inline;
+    }
+
+    .cal-theme-key::before {
+        display: inline-block;
+        margin-right: 5px;
+        vertical-align: 2px;
+    }
+
+    /* 修正手機版卡片內距，釋放空間給字體 */
+    .border-card {
+        padding: 15px 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 橫列容器在手機版吃滿寬度 */
+    .movement-item-row {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px 10px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    .p-name-mobile {
+        font-size: 1.1rem !important;
+        font-weight: bold !important;
+        white-space: nowrap !important; /* 強制不換行 */
+        flex-shrink: 0 !important;
+    }
+
+    .p-status-mobile {
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        padding: 4px 10px !important;
+        white-space: nowrap !important; /* 強制不換行 */
+        flex-shrink: 0 !important;
+    }
+
+    .news-section {
+        padding: 0 16px;
+    }
+
+    /* 確保手機版三欄網格能順利垂直單欄排列 */
+    .news-grid-three {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+        padding: 10px 0 !important;
+    }
+}
+
+@media (hover: none) {
+    .news-card:hover,
+    .news-card:hover .news-image img {
+        transform: none;
+    }
+}
