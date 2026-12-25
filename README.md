@@ -45,6 +45,9 @@
 ```html
 <head>
     ...
+    <title>這一頁的標題｜一號隊友 統一獅球迷網站</title>
+    <meta name="description" content="一句話介紹">
+    <!-- 分享預覽（og:）與小圖示：從同類型的頁面複製，改掉標題、簡介、網址和圖片 -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/這一頁的樣式.css">
@@ -60,6 +63,11 @@
 `active` 是要亮起來的選單：`home`、`history`、`stadium`、`roster`、`cheer`，不寫就都不亮。
 
 新增球員最快的方式：複製一個現有的個人頁，換掉內容，再到 `roster.html` 加上卡片。
+
+## 放圖片
+
+上傳前先縮小：名單卡片寬 520px、個人頁照片寬 1000px、滿版大圖寬 2000px，存成 JPG 品質 80 左右，一張通常不超過 200KB。
+分享到 LINE、FB 時的預設圖是 `images/share.jpg`（1200×630）。
 
 ## 注意
 
