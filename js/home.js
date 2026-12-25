@@ -92,8 +92,7 @@ async function renderStandings() {
     const tabs = document.getElementById('standings-tabs');
 
     tabs.innerHTML = `<span>${year}</span>` + Object.entries(PERIODS).map(([period, name]) => `
-        <button type="button" class="season-tab" data-period="${period}"
-            ${tables[period].some(row => row.games > 0) ? '' : 'disabled'}>${name}</button>`).join('');
+        <button type="button" class="season-tab" data-period="${period}">${name}</button>`).join('');
 
     function show(period) {
         tabs.querySelectorAll('button').forEach(tab =>
@@ -102,19 +101,26 @@ async function renderStandings() {
         // 近況是「目前」的連勝連敗，下半季開打後就不屬於上半季
         const showStreak = period !== 'first' || !secondStarted;
 
-        document.getElementById('standings-body').innerHTML = tables[period].map(row => `
+        document.getElementById('standings-body').innerHTML = tables[period].map(row => {
+            // 還沒開打的球隊，數字全部顯示 -
+            const cells = row.games === 0 ? Array(6).fill('-') : [
+                row.rank,
+                row.games,
+                `${row.win}-${row.loss}-${row.draw}`,
+                row.rate.toFixed(3),
+                row.behind === 0 ? '-' : row.behind,
+                showStreak ? row.streak : '-'
+            ];
+            return `
             <tr ${row.team.includes('統一') ? 'class="highlight"' : ''}>
-                <td class="rank-num">${row.rank}</td>
+                <td class="rank-num">${cells[0]}</td>
                 <td class="team-name">
                     <img src="${row.icon}" alt="${row.team}" class="team-icon">
                     ${row.team}
                 </td>
-                <td>${row.games}</td>
-                <td>${row.win}-${row.loss}-${row.draw}</td>
-                <td>${row.rate.toFixed(3)}</td>
-                <td>${row.behind === 0 ? '-' : row.behind}</td>
-                <td>${showStreak ? row.streak : '-'}</td>
-            </tr>`).join('');
+                ${cells.slice(1).map(cell => `<td>${cell}</td>`).join('')}
+            </tr>`;
+        }).join('');
     }
 
     tabs.addEventListener('click', event => {

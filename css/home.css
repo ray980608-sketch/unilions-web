@@ -135,13 +135,8 @@
     cursor: pointer;
 }
 
-.season-tab:hover:enabled {
+.season-tab:hover {
     color: white;
-}
-
-.season-tab:disabled {
-    color: #777;
-    cursor: default;
 }
 
 .season-tab[aria-pressed="true"] {

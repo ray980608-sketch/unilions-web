@@ -1,11 +1,11 @@
 {
-    "year": 2026,
+    "year": 2027,
     "teams": [
-        { "team": "味全龍", "icon": "images/w.png", "first": "39-21-0", "second": "28-32-0", "streak": "勝1" },
-        { "team": "統一7-ELEVEn獅", "icon": "images/Uni_Lions_Caplogo.png", "first": "30-29-1", "second": "34-26-0", "streak": "勝6" },
-        { "team": "富邦悍將", "icon": "images/g.png", "first": "34-26-0", "second": "25-35-0", "streak": "勝1" },
-        { "team": "樂天桃猿", "icon": "images/r.png", "first": "24-34-2", "second": "33-27-0", "streak": "敗2" },
-        { "team": "中信兄弟", "icon": "images/brothers.png", "first": "20-38-2", "second": "36-24-0", "streak": "敗1" },
-        { "team": "台鋼雄鷹", "icon": "images/tsg.png", "first": "30-29-1", "second": "24-36-0", "streak": "敗2" }
+        { "team": "味全龍", "icon": "images/w.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "統一7-ELEVEn獅", "icon": "images/Uni_Lions_Caplogo.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "富邦悍將", "icon": "images/g.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "樂天桃猿", "icon": "images/r.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "中信兄弟", "icon": "images/brothers.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "台鋼雄鷹", "icon": "images/tsg.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" }
     ]
 }
