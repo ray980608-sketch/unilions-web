@@ -1,0 +1,86 @@
+/* 賽季回顧 news/season2026.html（搭配 news.css） */
+
+.season-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.season-box {
+    padding: 20px 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.season-box strong {
+    display: block;
+    color: #ff6600;
+    font-size: 1.3rem;
+}
+
+.season-box span {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* 勝率長條 */
+.season-list {
+    list-style: none;
+    margin: 0 0 50px;
+    padding: 0;
+}
+
+.season-list li {
+    display: grid;
+    grid-template-columns: 90px 1fr 130px;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.season-name {
+    font-weight: bold;
+}
+
+.season-bar {
+    height: 12px;
+    background: #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.season-bar i {
+    display: block;
+    height: 100%;
+    background: #ff6600;
+}
+
+.season-rec {
+    font-size: 1rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .season-boxes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .season-box strong {
+        font-size: 1.1rem;
+    }
+
+    .season-list li {
+        grid-template-columns: 72px 1fr 112px;
+        gap: 10px;
+    }
+
+    .season-name,
+    .season-rec {
+        font-size: 0.9rem;
+    }
+}

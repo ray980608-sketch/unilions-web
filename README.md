@@ -23,7 +23,8 @@
 | 賽程、比分、延賽 | `data/schedule.json` |
 | 主題日 | `data/themes.json` |
 | 戰績表 | `data/standings.json`（勝率與勝差會自動計算） |
-| 首頁球員異動、週報、影片 | `data/home_focus.json` |
+| 首頁三張卡片：球員動態、賽季回顧／週報、影片 | `data/home_focus.json`（狀態寫「降二軍」「離隊」「洽談中」會顯示灰色，其他顯示橘色） |
+| 2026 賽季回顧內頁 | `news/season2026.html`（數字直接寫在頁面裡，換 2027 賽程不會受影響） |
 | 週報內頁 | `data/weekly_news.json` |
 | 全站共用的標題、字型、小元件樣式 | `css/base.css` |
 | 導覽列與頁尾樣式 | `css/layout.css` |

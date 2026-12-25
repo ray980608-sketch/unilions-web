@@ -1,28 +1,28 @@
 {
   "rosterMovement": {
-    "date": "2026.10.03",
-    "title": "統一獅隊球員異動",
+    "date": "2026.12.24",
+    "title": "2027 休賽季動態",
     "list": [
-      { "name": "林詔恩", "status": "升一軍" },
-      { "name": "朱迦恩", "status": "升一軍" },
-      { "name": "郭俊麟", "status": "降二軍" },
-      { "name": "辛俊昇", "status": "降二軍" },
-      { "name": "許哲晏", "status": "降二軍" }
+      { "name": "布雷克", "status": "續留" },
+      { "name": "喬登", "status": "續留" },
+      { "name": "陳重羽", "status": "達成共識" },
+      { "name": "潘傑楷", "status": "達成共識" },
+      { "name": "獅帝芬", "status": "洽談中" }
     ]
   },
   "weeklyReport": {
-    "date": "2026.07.11",
-    "title": "獅子軍週報 (測試中)",
-    "summary": "2026猛獅「鬥陣起行」，萊回顧本週猛獅軍團的表現！",
+    "date": "2026.12.25",
+    "title": "2026 賽季回顧：鬥陣起行",
+    "summary": "120 場例行賽，64 勝 55 敗 1 和。一起回顧獅子軍這一年的對戰成績、每月戰績與難忘時刻。",
     "image": "images/unilions_2026.jpg",
-    "link": "news/news1.html"
+    "link": "news/season2026.html"
   },
   "youtubeVideo": {
-    "date": "2026.07.11",
-    "title": "2026獅王SPOTLIGHT #008：獅王調查局 生活小秘密！！",
-    "summary": "今天沒比賽 這一集，2026獅王SPOTLIGHT #008 ，又來到獅王調查局～ 讓你一起來認真選手的生活小秘密！！",
-    "embedUrl": "https://www.youtube.com/embed/SSdQ5ado_gw?si=STK7ww9dYDW0rO6j",
-    "btnLink": "https://youtu.be/SSdQ5ado_gw?si=QMmPgrhS9yBnz0fa",
+    "date": "2026.11.10",
+    "title": "2026獅王SPOTLIGHT #016：鬥陣起行｜感謝有你 ❤️",
+    "summary": "2026 獅王SPOTLIGHT 最終回！選手隨機 CALL OUT 幸運球迷，親自把這一年的感謝說給一號隊友聽。",
+    "embedUrl": "https://www.youtube.com/embed/kpO2c6RE3U0",
+    "btnLink": "https://youtu.be/kpO2c6RE3U0",
     "btnText": "一起來看看"
   }
 }

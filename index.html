@@ -120,14 +120,14 @@
     <!-- 三欄卡片網格：結構固定，絕不跑版 -->
     <div class="news-grid-three">
         
-        <!-- 欄位一：球隊名單異動 (保留你滿意的直式精緻版型) -->
+        <!-- 欄位一：球員動態（標題與名單由 JS 注入） -->
         <div class="news-card border-card">
             <div class="news-card-content">
                 <div>
                     <span id="move-date" class="date"></span>
-                    <h3 class="board-title">統一獅隊球員異動</h3>
+                    <h3 id="move-title" class="board-title"></h3>
                     <div id="movement-list-wrap" class="movement-list-wrap">
-                        <!-- JS 動態注入球員名態 -->
+                        <!-- 由 JS 注入名單 -->
                     </div>
                 </div>
 
@@ -135,7 +135,7 @@
             </div>
         </div>
 
-        <!-- 欄位二：獅子軍週報 -->
+        <!-- 欄位二：賽季回顧／週報 -->
         <div class="news-card" id="weekly-report-card">
             <!-- 由 JS 注入內文 -->
         </div>

@@ -94,15 +94,16 @@ async function renderFocus() {
     const { rosterMovement, weeklyReport, youtubeVideo } = await load('home_focus.json');
 
     document.getElementById('move-date').innerText = rosterMovement.date;
+    document.getElementById('move-title').innerText = rosterMovement.title;
     document.getElementById('movement-list-wrap').innerHTML = rosterMovement.list.map(player => `
         <div class="movement-item-row">
             <span class="p-name p-name-mobile">${player.name}</span>
-            <span class="p-status ${player.status.includes('升') ? 'badge-up' : 'badge-down'} p-status-mobile">${player.status}</span>
+            <span class="p-status ${/降|離隊|洽談/.test(player.status) ? 'badge-down' : 'badge-up'} p-status-mobile">${player.status}</span>
         </div>`).join('');
 
     document.getElementById('weekly-report-card').innerHTML = `
         <div class="news-image">
-            <img src="${weeklyReport.image}" alt="週報封面">
+            <img src="${weeklyReport.image}" alt="${weeklyReport.title}">
         </div>
         <div class="news-card-content">
             <span class="date">${weeklyReport.date}</span>
