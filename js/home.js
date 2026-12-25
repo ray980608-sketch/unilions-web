@@ -64,29 +64,66 @@ async function renderMatch() {
         : seasonEndHTML(games[games.length - 1].date.slice(0, 4));
 }
 
-/* ---------- 戰績表 ---------- */
-async function renderStandings() {
-    const rate = team => team.win / (team.win + team.loss);
-    const teams = (await load('standings.json')).sort((a, b) => rate(b) - rate(a));
-    const first = teams[0];
+/* ---------- 戰績表：全年度／上半季／下半季 ---------- */
+const HALF_GAMES = 60; // 每隊半季的場數
+const PERIODS = { full: '全年度', first: '上半季', second: '下半季' };
 
-    document.getElementById('standings-body').innerHTML = teams.map((team, index) => {
-        // 勝差：[(第一名勝 - 該隊勝) + (該隊敗 - 第一名敗)] / 2
-        const behind = ((first.win - team.win) + (team.loss - first.loss)) / 2;
-        return `
-            <tr ${team.team.includes('統一') ? 'class="highlight"' : ''}>
-                <td class="rank-num">${index + 1}</td>
+// 某段期間的排名、勝率、勝差，全年度＝上半季＋下半季
+function rankTeams(teams, period) {
+    const rows = teams.map(team => {
+        const halves = (period === 'full' ? ['first', 'second'] : [period])
+            .map(half => team[half].split('-').map(Number));
+        const [win, loss, draw] = [0, 1, 2].map(i => halves.reduce((sum, half) => sum + half[i], 0));
+        return { ...team, win, loss, draw, games: win + loss + draw, rate: win / (win + loss || 1) };
+    }).sort((a, b) => b.rate - a.rate);
+
+    return rows.map(row => ({
+        ...row,
+        rank: rows.findIndex(other => other.rate === row.rate) + 1, // 勝率相同就並列
+        behind: ((rows[0].win - row.win) + (row.loss - rows[0].loss)) / 2
+    }));
+}
+
+async function renderStandings() {
+    const { year, teams } = await load('standings.json');
+    const tables = Object.fromEntries(Object.keys(PERIODS).map(period => [period, rankTeams(teams, period)]));
+    const secondStarted = tables.second.some(row => row.games > 0);
+    const seasonOver = tables.second.every(row => row.games >= HALF_GAMES);
+    const tabs = document.getElementById('standings-tabs');
+
+    tabs.innerHTML = `<span>${year}</span>` + Object.entries(PERIODS).map(([period, name]) => `
+        <button type="button" class="season-tab" data-period="${period}"
+            ${tables[period].some(row => row.games > 0) ? '' : 'disabled'}>${name}</button>`).join('');
+
+    function show(period) {
+        tabs.querySelectorAll('button').forEach(tab =>
+            tab.setAttribute('aria-pressed', tab.dataset.period === period));
+
+        // 近況是「目前」的連勝連敗，下半季開打後就不屬於上半季
+        const showStreak = period !== 'first' || !secondStarted;
+
+        document.getElementById('standings-body').innerHTML = tables[period].map(row => `
+            <tr ${row.team.includes('統一') ? 'class="highlight"' : ''}>
+                <td class="rank-num">${row.rank}</td>
                 <td class="team-name">
-                    <img src="${team.icon}" alt="${team.team}" class="team-icon">
-                    ${team.team}
+                    <img src="${row.icon}" alt="${row.team}" class="team-icon">
+                    ${row.team}
                 </td>
-                <td>${team.win + team.loss + team.draw}</td>
-                <td>${team.win}-${team.loss}-${team.draw}</td>
-                <td>${rate(team).toFixed(3)}</td>
-                <td>${behind === 0 ? '-' : behind}</td>
-                <td>${team.streak}</td>
-            </tr>`;
-    }).join('');
+                <td>${row.games}</td>
+                <td>${row.win}-${row.loss}-${row.draw}</td>
+                <td>${row.rate.toFixed(3)}</td>
+                <td>${row.behind === 0 ? '-' : row.behind}</td>
+                <td>${showStreak ? row.streak : '-'}</td>
+            </tr>`).join('');
+    }
+
+    tabs.addEventListener('click', event => {
+        const tab = event.target.closest('button');
+        if (tab) show(tab.dataset.period);
+    });
+
+    // 球季中先顯示正在打的半季，打完後顯示全年度
+    show(seasonOver ? 'full' : secondStarted ? 'second' : 'first');
 }
 
 /* ---------- 球員異動、週報、影片 ---------- */

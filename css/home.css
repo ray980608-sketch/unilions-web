@@ -122,6 +122,42 @@
     letter-spacing: 2px;
 }
 
+/* 標題條裡的期間切換，選到的是橘色字加底線 */
+.season-tab {
+    position: relative;
+    margin: -15px 0 -15px 18px; /* 點擊範圍撐滿整條，但不增加高度 */
+    padding: 15px 0;
+    border: 0;
+    background: none;
+    color: #bbb;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.season-tab:hover:enabled {
+    color: white;
+}
+
+.season-tab:disabled {
+    color: #777;
+    cursor: default;
+}
+
+.season-tab[aria-pressed="true"] {
+    color: #ff8533;
+}
+
+.season-tab[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 2px; /* 扣掉最後一個字的字距，底線才會跟字一樣長 */
+    bottom: 9px;
+    height: 3px;
+    background: #ff6600;
+}
+
 /* 表格本體設定 */
 .standings-table {
     width: 100%;
@@ -561,6 +597,25 @@
         margin: 0 auto !important;
         overflow-x: auto !important;
         border-radius: 10px;
+    }
+
+    /* 左右滑動表格時，切換列留在原位 */
+    .season-header {
+        position: sticky;
+        left: 0;
+        padding: 15px 4px;
+        font-size: min(4.3vw, 1.2rem);
+        line-height: 25px; /* 字縮小，高度不變 */
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .season-tab {
+        margin-left: 10px;
+    }
+
+    .season-tab[aria-pressed="true"]::after {
+        right: 0;
     }
 
     .standings-table {
