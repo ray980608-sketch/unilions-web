@@ -48,14 +48,13 @@ body .main-footer {
     box-sizing: border-box;
 }
 
-/* ---------- 賽程區：球衣灰底、帽徽、左右爪痕 ---------- */
+/* ---------- 賽程區：球衣灰底、帽徽 ---------- */
 .schedule-display-section {
     max-width: none;
     margin: 0;
     padding: 45px max(20px, calc((100% - 1200px) / 2)) 95px;
     /* 標題周圍留白；帽徽從底部往上排，月曆下方剛好露出完整一排 */
     background:
-        url("../images/claw-marks.svg") 0 0 / 100% 90px no-repeat,
         linear-gradient(#e6e7e8, #e6e7e8) center top / min(100%, 1200px) 180px no-repeat,
         linear-gradient(#e6e7e8 60%, rgba(230,231,232,0)) 0 0 / 100% 190px no-repeat,
         #e6e7e8 url("../images/cap-pattern.png") center bottom / 240px;
@@ -205,7 +204,7 @@ body .main-footer {
     }
 
     .schedule-display-section {
-        background-size: 100% 55px, 100% 110px, 100% 170px, 150px;
+        background-size: 100% 110px, 100% 170px, 150px;
         padding: 35px 20px 60px;
     }
 
