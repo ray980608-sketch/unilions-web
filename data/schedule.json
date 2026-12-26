@@ -1841,5 +1841,17 @@
         "awayScore": 7,
         "homeScore": 4,
         "status": "補賽"
+    },
+    {
+        "date": "2027/02/27",
+        "id": "G001",
+        "time": "15:05",
+        "homeTeam": "西武獅",
+        "homeLogo": "images/seibu_logo.png",
+        "awayTeam": "統一獅",
+        "awayLogo": "images/unilions_team.png",
+        "venue": "台北大巨蛋<br><br>⚾ 台日交流賽",
+        "link": "https://www.seibulions.jp/news/detail/202600739741.html",
+        "linkText": "🎫 賽事與售票資訊"
     }
 ]

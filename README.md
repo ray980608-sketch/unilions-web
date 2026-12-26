@@ -27,6 +27,7 @@
 | 2026 賽季回顧內頁 | `news/season2026.html`（數字直接寫在頁面裡，換 2027 賽程不會受影響） |
 | 週報內頁 | `data/weekly_news.json` |
 | 全站共用的標題、字型、小元件樣式 | `css/base.css` |
+| 首頁的猛獅風格（黑橘底色、虎斑紋、台南主場區塊） | `css/home-lions.css`，虎斑紋是 `images/tiger-orange.svg`，帽徽底圖是 `images/cap-pattern.png`，爪痕是 `images/claw-marks.svg` |
 | 導覽列與頁尾樣式 | `css/layout.css` |
 | 單一頁面的樣式 | `css/` 裡同名的檔案，例如 `roster.html` 對應 `css/roster.css` |
 | 所有球員、教練個人頁的樣式 | `css/profile.css` |
@@ -36,6 +37,7 @@
 ### 賽程資料欄位
 
 - 比賽結束後加上 `"awayScore"`、`"homeScore"`，月曆會自動算出勝敗。
+- 比賽卡片的按鈕預設是「前往 CPBL TV 觀看」，要換文字就加 `"linkText"`。
 - 狀況用 `"status"`：`延賽`、`保留`、`補賽`。補賽沿用原本的場次編號，另外新增一筆。
 
 ## 新增頁面

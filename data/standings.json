@@ -1,11 +1,11 @@
 {
     "year": 2027,
     "teams": [
-        { "team": "味全龍", "icon": "images/w.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
         { "team": "統一7-ELEVEn獅", "icon": "images/Uni_Lions_Caplogo.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
-        { "team": "富邦悍將", "icon": "images/g.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
-        { "team": "樂天桃猿", "icon": "images/r.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
         { "team": "中信兄弟", "icon": "images/brothers.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
-        { "team": "台鋼雄鷹", "icon": "images/tsg.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" }
+        { "team": "富邦悍將", "icon": "images/g.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "台鋼雄鷹", "icon": "images/tsg.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "樂天桃猿", "icon": "images/r.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" },
+        { "team": "味全龍", "icon": "images/w.png", "first": "0-0-0", "second": "0-0-0", "streak": "-" }
     ]
 }

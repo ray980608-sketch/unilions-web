@@ -31,11 +31,11 @@ function resultOf(g) {
 
 function gameHTML(g) {
     const home = isHome(g), result = resultOf(g), t = themeOf(g);
-    const warm = g.venue.includes('熱身賽');
+    const kind = ['熱身賽', '交流賽'].find(name => g.venue.includes(name));
     const tags = [];
     if (result) tags.push(`<span class="cal-result ${result[0]}">${result[1]}</span>`);
     if (g.status) tags.push(`<span class="cal-status">${g.status}</span>`);
-    if (warm) tags.push('<span class="cal-status">熱身賽</span>');
+    if (kind) tags.push(`<span class="cal-status">${kind}</span>`);
     return `
         <img class="cal-logo" src="${home ? g.awayLogo : g.homeLogo}" alt="">
         <div class="cal-info">
@@ -108,6 +108,7 @@ function openTab(key) {
     const isTheme = key === 'theme';
     $('theme-view').hidden = !isTheme;
     $('cal-view').hidden = isTheme;
+    $('cal-year').textContent = (isTheme ? themes[0].dates[0] : key).slice(0, 4);
     if (!isTheme) { month = key; renderMonth(); }
 }
 
@@ -169,12 +170,13 @@ async function loadCalendar() {
             return;
         }
 
-        $('cal-tabs').innerHTML = months.map(m => `<button type="button" class="tab-button" data-tab="${m}">${Number(m.slice(5))}月</button>`).join('')
+        // 跨年度的月份，按鈕上加註年份
+        const label = m => (m.slice(0, 4) === months[0].slice(0, 4) ? '' : `${m.slice(0, 4)}年`) + `${Number(m.slice(5))}月`;
+        $('cal-tabs').innerHTML = months.map(m => `<button type="button" class="tab-button" data-tab="${m}">${label(m)}</button>`).join('')
             + '<button type="button" class="tab-button" data-tab="theme">主題日</button>';
         renderThemes();
-        $('cal-year').textContent = months[0].slice(0, 4);
-        // 賽程頁：球季中直接停在當月，其他時間停在第一個月
-        openTab(months.includes(current) ? current : months[0]);
+        // 賽程頁：停在當月或下一個有比賽的月份，都打完了就停在第一個月
+        openTab(months.find(m => m >= current) || months[0]);
     } catch (error) {
         console.warn('賽程讀取失敗:', error);
         $('cal-grid').innerHTML = '<p class="cal-none">賽程暫時讀取不到，請稍後再試</p>';

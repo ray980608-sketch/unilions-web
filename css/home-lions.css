@@ -1,0 +1,243 @@
+/* 首頁的猛獅風格：黑橘底色、虎斑紋、台南主場區塊
+   只負責外觀，版面在 home.css */
+
+/* 區塊之間改用底色區隔，標題上方不用再留白 */
+.section-title {
+    margin-top: 0;
+}
+
+.section-title.underline {
+    margin-bottom: 30px;
+}
+
+body .main-footer {
+    margin-top: 0;
+}
+
+/* ---------- 戰績區：黑底橘色虎斑，中間壓暗讓內容好讀 ---------- */
+.dashboard-outer-section {
+    padding: 45px 0 30px;
+    border-top: 6px solid #ff6600;
+    background:
+        linear-gradient(90deg, rgba(17,17,17,0.1), rgba(17,17,17,0.9) 22%, rgba(17,17,17,0.9) 78%, rgba(17,17,17,0.1)),
+        #111 url("../images/tiger-orange.svg") center top;
+}
+
+.dashboard-grid {
+    margin-top: 0;
+}
+
+.dashboard-outer-section .section-title {
+    color: white;
+}
+
+.standings-table {
+    background: white;
+}
+
+.swipe-hint {
+    display: none; /* 只有手機的表格需要左右滑動 */
+    margin: 8px 0 0;
+    color: #ccc;
+}
+
+.season-end {
+    background: white;
+    border: 0;
+    border-top: 6px solid #ff6600;
+    box-sizing: border-box;
+}
+
+/* ---------- 賽程區：球衣灰底、帽徽、左右爪痕 ---------- */
+.schedule-display-section {
+    max-width: none;
+    margin: 0;
+    padding: 45px max(20px, calc((100% - 1200px) / 2)) 95px;
+    /* 標題周圍留白；帽徽從底部往上排，月曆下方剛好露出完整一排 */
+    background:
+        url("../images/claw-marks.svg") 0 0 / 100% 90px no-repeat,
+        linear-gradient(#e6e7e8, #e6e7e8) center top / min(100%, 1200px) 180px no-repeat,
+        linear-gradient(#e6e7e8 60%, rgba(230,231,232,0)) 0 0 / 100% 190px no-repeat,
+        #e6e7e8 url("../images/cap-pattern.png") center bottom / 240px;
+}
+
+/* ---------- 台南主場：球場照片，吉祥物從上緣探出來 ---------- */
+.tainan-band {
+    background:
+        linear-gradient(90deg, #111 15%, rgba(17,17,17,0.55) 60%, rgba(255,102,0,0.65)),
+        url("../images/ASIA-PACIFIC.jpg") center 60% / cover;
+    border-top: 6px solid #ff6600;
+}
+
+.tainan-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 340px 28px 50px;
+    color: white;
+}
+
+.tainan-band h2 {
+    margin: 0 0 8px;
+    font-size: 2.3rem;
+    line-height: 1.3;
+}
+
+.tainan-band p {
+    margin: 0 0 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.tainan-btn {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 9px 26px;
+    border: 2px solid #ff6600;
+    border-radius: 50px;
+    background: #ff6600;
+    color: #111;
+    font-weight: bold;
+}
+
+.tainan-btn.ghost {
+    border-color: white;
+    background: none;
+    color: white;
+}
+
+.tainan-btn:hover {
+    border-color: #ffcc00;
+    background: #ffcc00;
+    color: #111;
+}
+
+.tainan-lion {
+    position: absolute;
+    right: 50px;
+    bottom: 0;
+    width: auto;
+    height: calc(100% + 80px);
+}
+
+/* ---------- 最新消息：球衣灰底，兩側淡橘色虎斑 ---------- */
+.news-section {
+    max-width: none;
+    margin: 0;
+    padding: 40px max(40px, calc((100% - 1200px) / 2)) 30px;
+    background:
+        linear-gradient(90deg, rgba(230,231,232,0.6), #e6e7e8 25%, #e6e7e8 75%, rgba(230,231,232,0.6)),
+        #e6e7e8 url("../images/tiger-orange.svg") center top;
+}
+
+.news-section .section-title {
+    margin-bottom: 10px;
+}
+
+.news-card {
+    border-color: transparent;
+}
+
+.border-card {
+    border-radius: 20px;
+}
+
+/* 電腦版左右並排：比賽卡片和戰績表一樣高 */
+@media (min-width: 901px) {
+    .dashboard-grid {
+        align-items: stretch;
+    }
+
+    .match-side {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .matchup-ticket-v6 {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+
+    .m-content-v6 {
+        flex: 1;
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title,
+    .section-title.underline {
+        margin-bottom: 25px !important;
+    }
+
+    /* 手機沒有左右空間，整面虎斑壓暗 */
+    .dashboard-outer-section {
+        padding: 30px 0 25px;
+        background:
+            linear-gradient(rgba(17,17,17,0.72), rgba(17,17,17,0.72)),
+            #111 url("../images/tiger-orange.svg") center top / 560px;
+    }
+
+    /* 公告／比賽卡片、戰績表都和下方月曆同寬（左右各留 20px） */
+    .dashboard-centered-wrapper {
+        padding: 0 20px;
+    }
+
+    .match-side,
+    .table-container {
+        width: 100% !important;
+    }
+
+    .table-container {
+        background: white; /* 滑動條那一列也是白底，底部圓角才完整 */
+    }
+
+    .matchup-ticket-v6 {
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .swipe-hint {
+        display: block;
+        text-align: center;
+    }
+
+    .schedule-display-section {
+        background-size: 100% 55px, 100% 110px, 100% 170px, 150px;
+        padding: 35px 20px 60px;
+    }
+
+    .tainan-inner {
+        padding: 24px 130px 24px 20px;
+    }
+
+    .tainan-band h2 {
+        font-size: 1.45rem;
+    }
+
+    .tainan-band p {
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+    }
+
+    .tainan-btn {
+        margin-right: 4px;
+        padding: 7px 14px;
+        font-size: 0.9rem;
+    }
+
+    .tainan-lion {
+        right: 0;
+        height: auto;
+        width: 140px;
+    }
+
+    .news-section {
+        padding: 35px 16px;
+        background:
+            linear-gradient(rgba(230,231,232,0.8), rgba(230,231,232,0.8)),
+            #e6e7e8 url("../images/tiger-orange.svg") center top / 560px;
+    }
+}

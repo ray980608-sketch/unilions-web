@@ -39,7 +39,7 @@ function gameCardHTML(title, game) {
             <div class="m-footer-v6">
                 <p class="venue-v6">📍 ${game.venue}</p>
                 <a href="${game.link}" target="_blank" class="watch-now-btn">
-                    📺 前往 CPBL TV 觀看
+                    ${game.linkText || '📺 前往 CPBL TV 觀看'}
                 </a>
             </div>
         </div>`;
