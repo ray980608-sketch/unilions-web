@@ -91,7 +91,8 @@ async function renderStandings() {
     const seasonOver = tables.second.every(row => row.games >= HALF_GAMES);
     const tabs = document.getElementById('standings-tabs');
 
-    tabs.innerHTML = `<span>${year}</span>` + Object.entries(PERIODS).map(([period, name]) => `
+    document.getElementById('standings-year').textContent = year;
+    tabs.innerHTML = Object.entries(PERIODS).map(([period, name]) => `
         <button type="button" class="season-tab" data-period="${period}">${name}</button>`).join('');
 
     function show(period) {

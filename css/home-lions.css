@@ -53,11 +53,10 @@ body .main-footer {
     max-width: none;
     margin: 0;
     padding: 45px max(20px, calc((100% - 1200px) / 2)) 95px;
-    /* 標題周圍留白；帽徽從底部往上排，月曆下方剛好露出完整一排 */
+    /* 第一層蓋住標題後面的帽徽；round 讓帽徽上下都是完整的一排 */
     background:
-        linear-gradient(#e6e7e8, #e6e7e8) center top / min(100%, 1200px) 180px no-repeat,
-        linear-gradient(#e6e7e8 60%, rgba(230,231,232,0)) 0 0 / 100% 190px no-repeat,
-        #e6e7e8 url("../images/cap-pattern.png") center bottom / 240px;
+        linear-gradient(#e6e7e8, #e6e7e8) center top / 320px 120px no-repeat,
+        #e6e7e8 url("../images/cap-pattern.png") calc(50% + 60px) 0 / auto 220px repeat round;
 }
 
 /* ---------- 台南主場：球場照片，吉祥物從上緣探出來 ---------- */
@@ -204,7 +203,8 @@ body .main-footer {
     }
 
     .schedule-display-section {
-        background-size: 100% 110px, 100% 170px, 150px;
+        background-position: center top, calc(50% + 37px) 0;
+        background-size: 260px 110px, auto 137px;
         padding: 35px 20px 60px;
     }
 
