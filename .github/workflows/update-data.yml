@@ -1,0 +1,53 @@
+name: 每日更新賽程與戰績
+
+on:
+  schedule:
+    # 時間是 UTC：台灣時間每天 00:37，早上 08:17 再補一次
+    - cron: '37 16 * * *'
+    - cron: '17 0 * * *'
+  workflow_dispatch: # 可以在 Actions 頁面手動執行
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 讀取官網
+        id: update
+        continue-on-error: true # 部分失敗時，成功的部分照樣上傳
+        run: python3 scripts/update_data.py "$RUNNER_TEMP/notice.md"
+
+      - name: 上傳有變動的資料
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動更新賽程與戰績"
+          git pull --rebase
+          git push
+          # 用自動程式上傳時，GitHub Pages 不會自己重新發布，要另外通知
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: 有事需要確認就開 issue 通知
+        run: |
+          if [ -s "$RUNNER_TEMP/notice.md" ]; then
+            gh issue create --title "需要確認（$(TZ=Asia/Taipei date +%Y/%m/%d)）" \
+              --body-file "$RUNNER_TEMP/notice.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+
+      - name: 有錯誤就標記失敗，GitHub 會寄信
+        if: steps.update.outcome == 'failure'
+        run: exit 1
