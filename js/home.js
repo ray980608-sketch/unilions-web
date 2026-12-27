@@ -102,9 +102,11 @@ async function renderStandings() {
         // 近況是「目前」的連勝連敗，下半季開打後就不屬於上半季
         const showStreak = period !== 'first' || !secondStarted;
 
+        const started = tables[period].some(row => row.games > 0);
+
         document.getElementById('standings-body').innerHTML = tables[period].map(row => {
-            // 還沒開打的球隊，數字全部顯示 -
-            const cells = row.games === 0 ? Array(6).fill('-') : [
+            // 還沒開打的球隊，數字全部顯示 -；全聯盟都還沒開打時，排名並列第 1
+            const cells = row.games === 0 ? [started ? '-' : 1, ...Array(5).fill('-')] : [
                 row.rank,
                 row.games,
                 `${row.win}-${row.loss}-${row.draw}`,
@@ -115,9 +117,11 @@ async function renderStandings() {
             return `
             <tr ${row.team.includes('統一') ? 'class="highlight"' : ''}>
                 <td class="rank-num">${cells[0]}</td>
-                <td class="team-name">
-                    <img src="${row.icon}" alt="${row.team}" class="team-icon">
-                    ${row.team}
+                <td>
+                    <div class="team-name">
+                        <img src="${row.icon}" alt="" class="team-icon">
+                        ${row.team}
+                    </div>
                 </td>
                 ${cells.slice(1).map(cell => `<td>${cell}</td>`).join('')}
             </tr>`;

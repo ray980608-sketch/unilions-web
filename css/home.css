@@ -175,7 +175,8 @@
 
 /* 表格內容格子 */
 .standings-table td {
-    padding: 15px 10px;
+    padding: 13px 10px;
+    text-align: center; /* 對齊上方欄位名稱 */
     border-bottom: 1px solid #eee; /* 每一行下面有灰線 */
     color: #333;
     font-weight: bold; /* 數字粗體比較清楚 */
@@ -198,8 +199,9 @@
 }
 
 .team-icon {
-    width: 30px; /* Logo 大小控制 */
-    height: auto;
+    width: 34px; /* Logo 大小控制，每隊同高，列高才會一致 */
+    height: 34px;
+    object-fit: contain;
 }
 
 /* 🦁 統一獅專屬高亮區 (Highlight) */
