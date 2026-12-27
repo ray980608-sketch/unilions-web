@@ -6,6 +6,9 @@ on:
     - cron: '37 16 * * *'
     - cron: '17 0 * * *'
   workflow_dispatch: # 可以在 Actions 頁面手動執行
+  push: # 修改更新程式時，馬上跑一次確認沒壞
+    branches: [main]
+    paths: [scripts/**, .github/workflows/update-data.yml]
 
 permissions:
   contents: write
