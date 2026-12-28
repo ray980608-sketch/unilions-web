@@ -1,21 +1,21 @@
 {
   "rosterMovement": {
-    "date": "2026.12.24",
+    "date": "2026.12.28",
     "title": "2027 休賽季動態",
     "list": [
-      { "name": "布雷克", "status": "續留" },
-      { "name": "喬登", "status": "續留" },
+      { "name": "愛沃獅", "status": "新加盟" },
+      { "name": "布雷克", "status": "完成簽約" },
+      { "name": "喬登", "status": "達成共識" },
       { "name": "陳重羽", "status": "達成共識" },
-      { "name": "潘傑楷", "status": "達成共識" },
       { "name": "獅帝芬", "status": "洽談中" }
     ]
   },
   "weeklyReport": {
-    "date": "2026.12.25",
-    "title": "2026 賽季回顧：鬥陣起行",
-    "summary": "120 場例行賽，64 勝 55 敗 1 和。一起回顧獅子軍這一年的對戰成績、每月戰績與難忘時刻。",
-    "image": "images/unilions_2026.jpg",
-    "link": "news/season2026.html"
+    "date": "2026.12.28",
+    "title": "新洋投愛沃獅加盟",
+    "summary": "大聯盟資歷 12 年、出賽 302 場的右投，2016 年曾隨小熊拿下世界大賽冠軍。",
+    "image": "images/news-edwards.svg",
+    "link": "news/edwards.html"
   },
   "youtubeVideo": {
     "date": "2026.11.10",

@@ -267,17 +267,29 @@
     color: #ff6600;
 }
 
+/* 橫幅圖上已經有標題：完整顯示整張圖，不裁切也不疊字。
+   螢幕比圖寬時，兩側用暗色虎紋補滿 */
 .unilions-food {
-    height: 500px;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/unilions_foods.jpg');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    margin-top: 60px;
+    margin-top: 70px; /* 導覽列高度，橫幅才不會被蓋住 */
+    aspect-ratio: 1262 / 525;
+    max-height: 525px;
+    width: 100%;
+    background:
+        url('../images/unilions_foods.jpg') center / contain no-repeat,
+        linear-gradient(rgba(17,17,17,0.55), rgba(17,17,17,0.55)),
+        #111 url('../images/tiger-orange.svg') center top;
+}
+
+/* 標題留給搜尋引擎和螢幕報讀 */
+.unilions-food h1,
+.unilions-food p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 @media (max-width: 768px) {

@@ -38,8 +38,7 @@
 
 .navbar a.active {
     color: #ff6600;
-    border-bottom: 2px solid #ff6600;
-    padding-bottom: 5px;
+    padding-bottom: 4px;
 }
 
 /* 漢堡按鈕樣式 (平常隱藏) */
@@ -230,6 +229,11 @@
         display: block;
         padding: 20px;
         border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* 選單裡用橘色字表示目前頁面，不畫底線 */
+    .navbar a.active::after {
+        display: none;
     }
 
     /* 開關邏輯 */

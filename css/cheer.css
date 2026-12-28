@@ -130,74 +130,56 @@ a.leader-card {
     font-weight: bold; /* (建議) 加粗一點 */
 }
 
-/* 找到這一段，加入 flex: 1; */
-/* 確保外框是網格排列，而不是 Flex */
-.ug-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
-    gap: 30px !important;
-    max-width: 1000px !important;
-    margin: 40px auto !important;
-    padding: 0 40px !important; /* 左右留白 */
-    box-sizing: border-box !important;
+/* Uni-Girls 全員照片牆：整塊都能點，進完整陣容 unigirls.html */
+.ug-wall {
+    display: block;
+    max-width: 1200px;
+    margin: 0 20px;
+    background: white;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    transition: 0.3s;
 }
 
-/* 卡片本體設定 */
-.ug-card {
-    text-align: center;
-    background: white !important;
-    border-radius: 12px !important;
-    overflow: hidden !important;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
-    text-decoration: none !important; /* ❌ 殺掉藍色底線 */
-    display: block !important; /* 讓它變成塊狀元素 */
-    transition: transform 0.3s !important;
+.ug-wall:hover {
+    transform: translateY(-4px);
 }
 
-/* 滑鼠移上去稍微浮起來 */
-.ug-card:hover {
-    transform: translateY(-5px) !important;
+.ug-wall img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-/* 圖片設定 */
-.ug-card img {
-    display: block !important;
-    width: 100% !important;
-    aspect-ratio: 3 / 4 !important;
-    height: auto !important;
-    object-fit: cover !important;
-    object-position: top center !important;
-    border-radius: 15px 15px 0 0 !important;
+.ug-wall-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 5px solid #ff6600;
+    background:
+        linear-gradient(rgba(17,17,17,0.55), rgba(17,17,17,0.55)),
+        #111 url("../images/tiger-orange.svg") center / 900px;
+    color: white;
+    font-weight: bold;
 }
 
-/* 針對外層的連結卡片 (a標籤) */
-a.ug-card {
-    text-decoration: none; /* 去除底線 */
-    border: none !important; /* ❌ 絕對不准有邊框 */
-    outline: none !important; /* ❌ 絕對不准有外框 */
-    display: block !important; /* 保持塊狀 */
+.ug-wall-bar strong {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
 }
 
-/* 名字設定 (去除底線 + 橘色字) */
-/* 針對裡面的名字 (h3標籤) */
-.ug-card h3 {
-    margin: 15px 0 !important;
-    font-size: 1.2rem !important;
-    font-weight: bold !important;
-    text-align: center !important;
-    text-decoration: none !important; /* ❌ 雙重保險，文字本身也不准有線 */
-    border-bottom: none !important; /* ❌ 也不准用邊框畫線 */
-    color: #ff6600 !important; /* ⭕️ 只要保留橘色字體就好 */
-    display: block !important;
-    margin-top: 10px !important;
+.ug-wall-bar > span {
+    padding: 9px 22px;
+    border-radius: 50px;
+    background: #ff6600;
+    white-space: nowrap;
 }
 
-/* 針對滑鼠移上去的時候 (Hover) */
-a.ug-card:hover,
-a.ug-card:active,
-a.ug-card:visited {
-    text-decoration: none !important; /* ❌ 任何狀態下都不准出現線 */
-    color: inherit !important;
+@media (min-width: 1240px) {
+    .ug-wall {
+        margin: 0 auto;
+    }
 }
 
 /* 應援專區：區塊標題置中 (桌機) */
@@ -207,16 +189,18 @@ a.ug-card:visited {
 }
 
 @media (max-width: 768px) {
-    .ug-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important; /* 強制兩欄 */
-        gap: 15px !important;
-        padding: 0 20px !important;
+    .ug-wall-bar {
+        padding: 12px;
     }
 
-    /* 確保名字不要有底線 */
-    .ug-card h3 {
-        border: none !important;
+    .ug-wall-bar strong {
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    .ug-wall-bar > span {
+        padding: 8px 14px;
+        font-size: 0.85rem;
     }
 
     .video-grid.compact {
@@ -231,5 +215,12 @@ a.ug-card:visited {
 
     .video-grid.compact .video-card:has(iframe) {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .cheer-hero h1 {
+        margin: 0 0 8px;
+        font-size: min(2.6rem, 10.5vw); /* 維持一行 */
     }
 }

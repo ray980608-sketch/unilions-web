@@ -144,13 +144,9 @@
 }
 
 .season-tab[aria-pressed="true"]::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 2px; /* 扣掉最後一個字的字距，底線才會跟字一樣長 */
-    bottom: 9px;
+    right: calc(-0.3em + 2px); /* 扣掉最後一個字的字距，左右才會對稱 */
+    bottom: 12px;
     height: 3px;
-    background: #ff6600;
 }
 
 /* 表格本體設定 */
@@ -612,7 +608,7 @@
     }
 
     .season-tab[aria-pressed="true"]::after {
-        right: 0;
+        right: -0.3em;
     }
 
     .standings-table {

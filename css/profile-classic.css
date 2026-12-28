@@ -192,3 +192,32 @@ body {
         padding: 30px;
     }
 }
+
+/* 緯恩、萊恩、盈盈、小孟：資料兩格一排 */
+.stats-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.description .nowrap {
+    white-space: nowrap;
+}
+
+/* 電腦版：文字多時卡片跟著長高，照片一起填滿 */
+@media (min-width: 769px) {
+    .profile-card {
+        height: auto;
+        min-height: 400px;
+    }
+
+    .magazine-image {
+        position: relative;
+        background: white;
+    }
+
+    .magazine-image img {
+        position: absolute;
+        inset: 0;
+    }
+}

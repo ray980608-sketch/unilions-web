@@ -40,7 +40,7 @@ html {
     color: white;
     margin: 0;
     font-style: italic;
-    line-height: 1;
+    line-height: 1.25;
     text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
     border-left: 8px solid #ff6600;
     padding-left: 20px;
@@ -56,9 +56,8 @@ html {
 
 .info-box h3 {
     color: #ff6600;
-    border-bottom: 2px solid #ff6600;
     display: inline-block;
-    padding-bottom: 5px;
+    padding-bottom: 3px;
     margin-bottom: 15px;
 }
 
@@ -88,13 +87,45 @@ html {
     display: inline-block; /* ✨ 改為 inline-block 才能被 text-align 置中 */
     text-align: center;
     margin-bottom: 50px;
-    padding: 0 0 10px; /* 左右不留白，底線才會跟文字一樣長 */
-    position: relative;
+    padding: 0 0 5px; /* 底線和文字的距離 */
     border-left: none;
-    border-bottom: 5px solid #ff6600;
     font-size: 2.2rem;
     color: #333;
     text-transform: uppercase;
+}
+
+/* 全站文字底線：左右各多一個空白鍵的長度，線頭是圓角。
+   粗細用 --line 調，離文字的距離用各標題的 padding-bottom 調 */
+.section-title,
+.info-box h3,
+.news-body-content .category-title,
+.mag-text-wrapper h3,
+.record-category h3,
+.navbar a.active,
+.season-tab {
+    position: relative;
+}
+
+.section-title::after,
+.info-box h3::after,
+.news-body-content .category-title::after,
+.mag-text-wrapper h3::after,
+.record-category h3::after,
+.navbar a.active::after,
+.season-tab[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: -0.3em;
+    right: -0.3em;
+    bottom: 0;
+    height: var(--line, 2px);
+    border-radius: 3px;
+    background: #ff6600;
+}
+
+.section-title {
+    --line: 5px;
+    line-height: 1.6;
 }
 
 /* 標題 Debug：解決雙重橘線 */
@@ -110,6 +141,23 @@ html {
 a {
     text-decoration: none !important; /* ✅ 強制移除所有底線 */
     color: inherit; /* 讓連結顏色繼承父層文字顏色 */
+}
+
+/* 往 Uni-Girls 成員頁的按鈕，cheer.html 和 unigirls.html 共用 */
+.ug-more {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 2px solid #ff6600;
+    border-radius: 50px;
+    background: #ff6600;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ug-more:hover {
+    background: white;
+    color: #ff6600;
 }
 
 /* 針對新聞內的清單美化 */
@@ -160,10 +208,18 @@ body {
         letter-spacing: 1px;
     }
 
+    /* 內頁最上面的大圖：手機縮短，內容早點出現 */
+    section.stadium-hero,
+    section.shuttle-hero,
+    section.cheer-hero,
+    section.history-hero {
+        height: 240px;
+        margin-top: 70px; /* 導覽列高度 */
+    }
+
     /* 標題與副標題：縮小字體以適應窄螢幕 */
     .hero-content h1 {
         font-size: 33px !important; /* 縮小標題字體 */
-        line-height: 30px;
         margin-bottom: 10px;
         font-size: 3rem;
     }
@@ -187,7 +243,7 @@ body {
 
     /* 修正標題容器，確保置中感 */
     /* 針對應援專區標題文字的微調 */
-    /* 標題置中；底線沿用 .section-title 的 border-bottom，長度等於文字 */
+    /* 標題置中；底線見上方「全站文字底線」 */
     .section-title {
         letter-spacing: 2px !important; /* 增加一點字距，更有設計感 */
         font-size: 1.6rem !important; /* 讓字體大小更適合手機閱讀 */

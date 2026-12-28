@@ -1,0 +1,110 @@
+/* Uni-Girls 成員頁 unigirls.html */
+
+.ug-page {
+    max-width: 1200px;
+    margin: 115px auto 60px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.ug-page .section-title {
+    margin-top: 0;
+    margin-bottom: 30px !important;
+    display: table;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 電腦一排 6 位、手機一排 3 位，每一排都剛好排滿 */
+.ug-members {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 28px 20px;
+    margin-bottom: 55px;
+}
+
+.ug-captains {
+    grid-template-columns: repeat(2, 200px);
+    justify-content: center;
+    gap: 40px;
+}
+
+.ug-member img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 847 / 1155;
+    object-fit: cover;
+    background: white;
+    border-bottom: 4px solid #ff6600;
+}
+
+a.ug-member img {
+    transition: 0.3s;
+}
+
+a.ug-member:hover img {
+    transform: translateY(-5px);
+}
+
+.ug-number {
+    margin: 10px 0 0;
+    color: #ff6600;
+    font-weight: bold;
+}
+
+.ug-member h3 {
+    margin: 2px 0 0;
+    color: #333;
+    font-size: 1.15rem;
+}
+
+.ug-role {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.ug-source {
+    margin: 0 0 20px;
+    color: #888;
+    font-size: 0.88rem;
+}
+
+.ug-source a {
+    color: #ff6600;
+}
+
+@media (max-width: 768px) {
+    .ug-page {
+        margin: 95px auto 40px;
+    }
+
+    .ug-page .section-title {
+        margin-bottom: 20px !important;
+    }
+
+    .ug-members {
+        gap: 18px 12px;
+        margin-bottom: 38px;
+    }
+
+    .ug-captains {
+        grid-template-columns: repeat(2, minmax(0, 150px));
+        gap: 24px;
+    }
+
+    .ug-number {
+        margin-top: 7px;
+        font-size: 0.9rem;
+    }
+
+    .ug-member h3 {
+        font-size: 0.98rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .ug-members:not(.ug-captains) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

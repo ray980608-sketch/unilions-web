@@ -217,3 +217,44 @@ body {
         padding: 30px;
     }
 }
+
+/* 資料格：兩格一排，IG 自己一排 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stats-grid .ig-box {
+    grid-column: 1 / -1;
+}
+
+.stat-value {
+    white-space: nowrap;
+}
+
+/* 電腦版：文字多時卡片跟著長高，照片一起填滿 */
+@media (min-width: 769px) {
+    .profile-card {
+        height: auto;
+        min-height: 500px;
+    }
+
+    .card-info {
+        padding: 40px;
+    }
+
+    .description {
+        margin-bottom: 20px;
+    }
+
+    .magazine-image img {
+        position: absolute;
+        inset: 0;
+    }
+}
+
+/* 介紹最後幾個字不拆開，避免一個字單獨一行 */
+.description .nowrap {
+    white-space: nowrap;
+}

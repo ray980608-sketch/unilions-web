@@ -130,6 +130,12 @@ body .main-footer {
 
 .news-section .section-title {
     margin-bottom: 10px;
+    padding-inline: 0.3em; /* 靠左的標題：線從卡片邊緣開始，不要凸出去 */
+}
+
+.news-section .section-title::after {
+    left: 0;
+    right: 0;
 }
 
 .news-card {
@@ -168,6 +174,12 @@ body .main-footer {
     .section-title,
     .section-title.underline {
         margin-bottom: 25px !important;
+    }
+
+    /* 「2027 球隊戰績 STANDING」在窄手機也維持一行 */
+    .dashboard-outer-section .section-title.underline {
+        font-size: min(1.5rem, calc((100vw - 60px) / 14)) !important;
+        white-space: nowrap;
     }
 
     /* 手機沒有左右空間，整面虎斑壓暗 */
