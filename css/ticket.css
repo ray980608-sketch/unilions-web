@@ -62,14 +62,14 @@ body .main-footer {
 .ticket h3 {
     margin: 0;
     color: #111;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
 }
 
 .ticket h4 {
     margin: 0 0 4px;
-    color: #666;
-    font-size: 0.9rem;
-    font-weight: normal;
+    color: #111;
+    font-size: 1.15rem;
+    font-weight: bold;
 }
 
 .ticket p {
@@ -89,9 +89,11 @@ body .main-footer {
     width: 100%;
 }
 
+/* 內容比小標小一點、淺一點，兩者才分得開 */
 .ticket-text,
 .route-steps {
-    color: #111;
+    color: #555;
+    font-size: 1.05rem;
     font-weight: bold;
     line-height: 1.6;
 }
@@ -169,7 +171,7 @@ body .main-footer {
         #111 url("../images/tiger-orange.svg") left top / 620px;
     background-clip: padding-box;
     color: white;
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     font-weight: bold;
     letter-spacing: 3px;
     text-indent: 3px;
@@ -266,17 +268,17 @@ body .main-footer {
     }
 
     .ticket h3 {
-        font-size: 1.15rem;
+        font-size: 1.4rem;
     }
 
     .ticket h4 {
-        font-size: 0.85rem;
+        font-size: 1.1rem;
     }
 
     .ticket p,
     .ticket-text,
     .route-steps {
-        font-size: 0.93rem;
+        font-size: 1rem;
     }
 
     .route-steps span + span::before {
@@ -285,7 +287,7 @@ body .main-footer {
 
     .bus-list {
         gap: 11px;
-        font-size: 1.15rem;
+        font-size: 1.25rem;
     }
 
     /* 手機一排三個，最後一排不會只剩一個 */
@@ -312,7 +314,9 @@ body .main-footer {
     }
 
     .ticket-stub {
-        font-size: 1rem;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        text-indent: 1px;
     }
 
     .ticket-stub img {
@@ -330,17 +334,17 @@ body .main-footer {
     }
 
     .ticket h3 {
-        font-size: 1rem;
+        font-size: 1.2rem;
     }
 
     .ticket h4 {
-        font-size: 0.75rem;
+        font-size: 1rem;
     }
 
     .ticket p,
     .ticket-text,
     .route-steps {
-        font-size: 0.82rem;
+        font-size: 0.9rem;
     }
 
     .bus-list {
@@ -352,7 +356,7 @@ body .main-footer {
     }
 
     .ticket-stub {
-        font-size: 0.8rem;
+        font-size: 1rem;
         letter-spacing: 1px;
         text-indent: 1px;
     }
