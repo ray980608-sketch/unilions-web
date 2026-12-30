@@ -96,6 +96,17 @@
     margin: 0;
 }
 
+.cal-hint {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.cal-hint-mobile {
+    display: none;
+}
+
 .cal-dot {
     display: inline-block;
     width: 12px;
@@ -136,6 +147,30 @@
 
 .cal-day p {
     margin: 0;
+}
+
+/* 整格都可以點，連到中職成績看板；主題日按鈕要在它上面 */
+.cal-day.has-game {
+    position: relative;
+}
+
+.cal-link {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+.cal-day .cal-theme {
+    position: relative;
+    z-index: 1;
+}
+
+.cal-day:has(.cal-link:hover) {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.cal-link:focus-visible {
+    outline: 3px solid #222;
 }
 
 .cal-day.blank {
@@ -422,6 +457,10 @@
         min-height: 40px;
         margin-top: 6px;
         font-size: 0.9rem;
+    }
+
+    .cal-hint-mobile {
+        display: inline;
     }
 
     .cal-pick {

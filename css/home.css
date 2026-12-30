@@ -661,7 +661,7 @@
         line-height: 1.1;
     }
 
-    .cal-grid.mini :is(.cal-m, .cal-w, .cal-info, .cal-theme) {
+    .cal-grid.mini :is(.cal-m, .cal-w, .cal-info, .cal-theme, .cal-link) {
         display: none;
     }
 

@@ -29,6 +29,15 @@ function resultOf(g) {
     return [r[0], `${r[1]} ${us}:${them}`];
 }
 
+// 中華職棒官網的成績看板：由年份、賽別、場次編號組成網址；交流賽等沒有看板的比賽回傳空字串
+const BOX_KINDS = { 熱身賽: 'G', 季後挑戰賽: 'E', 台灣大賽: 'C' };
+function boxLink(g) {
+    if (!/^G\d+$/.test(g.id) || g.venue.includes('交流賽')) return '';
+    const kind = Object.keys(BOX_KINDS).find(name => g.venue.includes(name));
+    const url = `https://www.cpbl.com.tw/box/index?gameSno=${Number(g.id.slice(1))}&year=${g.date.slice(0, 4)}&kindCode=${BOX_KINDS[kind] || 'A'}`;
+    return `<a class="cal-link" href="${url}" target="_blank" rel="noopener" aria-label="${shortDate(g.date)} ${g.awayTeam} 對 ${g.homeTeam}，看中職成績看板"></a>`;
+}
+
 function gameHTML(g) {
     const home = isHome(g), result = resultOf(g), t = themeOf(g);
     const kind = ['熱身賽', '交流賽'].find(name => g.venue.includes(name));
@@ -54,7 +63,7 @@ function dayHTML(date, g, extra = '') {
     if (g && themeOf(g) >= 0) cls.push('themed');
     return `<div class="${cls.join(' ')}">
         <p class="cal-date"><span class="cal-m">${m}/</span>${d}<span class="cal-w">週${weekday(date)}</span></p>
-        ${g ? gameHTML(g) + extra : ''}</div>`;
+        ${g ? gameHTML(g) + boxLink(g) + extra : ''}</div>`;
 }
 
 // 首頁手機版：格子只放隊徽，點選後在月曆下方顯示該場資訊
@@ -80,6 +89,7 @@ function renderMonth() {
     }
     if (!shown) html += '<p class="cal-none">這個月沒有符合條件的比賽</p>';
     $('cal-grid').innerHTML = html;
+    document.querySelector('.cal-hint').hidden = !document.querySelector('.cal-grid .cal-link');
 
     const rec = { win: 0, lose: 0, tie: 0 };
     games.filter(g => g.date.startsWith(month)).forEach(g => { const r = resultOf(g); if (r) rec[r[0]]++; });
