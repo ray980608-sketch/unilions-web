@@ -1,0 +1,70 @@
+name: 跨年更新 2027
+
+on:
+  schedule:
+    # 時間是 UTC：台灣時間 12/31 的 22:50、23:20 先啟動，等到 23:59 才修改
+    # GitHub 的排程常會晚幾分鐘到一小時，所以提早開始；最後兩個是備用
+    - cron: '50 14 31 12 *'
+    - cron: '20 15 31 12 *'
+    - cron: '5 16 31 12 *'
+    - cron: '20 18 31 12 *'
+  workflow_dispatch: # 在 Actions 頁面手動執行時，會馬上修改
+  push: # 上傳這個程式時只檢查，不修改
+    branches: [main]
+    paths: [scripts/new_year_2027.py, .github/workflows/new-year-2027.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: new-year-2027
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 等到台灣時間 23:59
+        id: wait
+        if: github.event_name == 'schedule'
+        run: |
+          now=$(date +%s)
+          target=$(date -d '2026-12-31T23:59:00+08:00' +%s)
+          # 只在這次跨年有效，之後每年都跳過
+          if [ "$now" -gt $((target + 86400)) ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$now" -lt "$target" ]; then sleep $((target - now)); fi
+
+      - uses: actions/checkout@v4 # 等完才下載，才會拿到最新的檔案
+        if: steps.wait.outputs.skip != '1'
+        with:
+          ref: main
+
+      - name: 只檢查
+        if: github.event_name == 'push'
+        run: python3 scripts/new_year_2027.py --check
+
+      - name: 修改
+        id: change
+        if: github.event_name != 'push' && steps.wait.outputs.skip != '1'
+        continue-on-error: true # 有一處找不到時，其他的照樣上傳
+        run: python3 scripts/new_year_2027.py
+
+      - name: 上傳
+        if: github.event_name != 'push' && steps.wait.outputs.skip != '1'
+        run: |
+          git add -u
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "跨年更新：2027 賽季、成軍 38 年"
+          git pull --rebase
+          git push
+          # 用自動程式上傳時，GitHub Pages 不會自己重新發布，要另外通知
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: 有找不到的文字就標記失敗，GitHub 會寄信
+        if: steps.change.outcome == 'failure'
+        run: exit 1
