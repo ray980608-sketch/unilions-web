@@ -14,7 +14,11 @@ function todayInTaiwan() {
 }
 
 /* ---------- 今日比賽／下一場 ---------- */
+// 當天沒打成的比賽：時間換成狀況，按鈕換成說明
+const OFF_NOTES = { 延賽: '<span>今日比賽延賽，</span><span>補賽時間請留意官方公告</span>', 保留: '<span>本場保留比賽，</span><span>續賽時間請留意官方公告</span>' };
+
 function gameCardHTML(title, game) {
+    const offNote = OFF_NOTES[game.status];
     return `
         <h2 class="section-title underline">${title}</h2>
         <div class="matchup-ticket-v6">
@@ -29,7 +33,7 @@ function gameCardHTML(title, game) {
                 </div>
                 <div class="vs-v6">
                     <span class="vs-txt-v6">VS</span>
-                    <span class="time-v6">${game.time}</span>
+                    <span class="time-v6${offNote ? ' off' : ''}">${offNote ? game.status : game.time}</span>
                 </div>
                 <div class="team-v6">
                     <img src="${game.homeLogo}" class="m-logo-v6">
@@ -38,9 +42,9 @@ function gameCardHTML(title, game) {
             </div>
             <div class="m-footer-v6">
                 <p class="venue-v6">📍 ${game.venue}</p>
-                <a href="${game.link}" target="_blank" class="watch-now-btn">
+                ${offNote ? `<p class="off-note">${offNote}</p>` : `<a href="${game.link}" target="_blank" class="watch-now-btn">
                     ${game.linkText || '📺 前往 CPBL TV 觀看'}
-                </a>
+                </a>`}
             </div>
         </div>`;
 }
@@ -55,13 +59,27 @@ function seasonEndHTML(year) {
         </div>`;
 }
 
+// 目前公布的比賽都打完了，但例行賽還沒公布
+function comingSoonHTML(year) {
+    return `
+        <h2 class="section-title underline">賽事公告 NOTICE</h2>
+        <div class="matchup-ticket-v6 season-end">
+            <p class="season-end-title">🦁 ${year} 賽程即將公布</p>
+            <p>新球季的比賽公布後，</p>
+            <p>會自動顯示在這裡！</p>
+        </div>`;
+}
+
 async function renderMatch() {
     const games = (await load('schedule.json')).sort((a, b) => a.date.localeCompare(b.date));
     const today = todayInTaiwan();
-    const next = games.find(game => game.date >= today);
+    // 今天的比賽就算延賽也要顯示；之後的比賽跳過已經延賽的
+    const next = games.find(game => game.date === today || (game.date > today && !OFF_NOTES[game.status]));
+    const year = games[games.length - 1].date.slice(0, 4);
+    const seasonPublished = games.some(game => game.date.startsWith(year) && game.venue.includes('例行賽'));
     document.querySelector('.match-side').innerHTML = next
         ? gameCardHTML(next.date === today ? '今日比賽 TODAY' : '下一場 NEXT GAME', next)
-        : seasonEndHTML(games[games.length - 1].date.slice(0, 4));
+        : seasonPublished ? seasonEndHTML(year) : comingSoonHTML(year);
 }
 
 /* ---------- 戰績表：全年度／上半季／下半季 ---------- */

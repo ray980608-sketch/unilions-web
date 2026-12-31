@@ -366,6 +366,29 @@
     color: #ff6600;
 }
 
+/* 延賽、保留：代替開賽時間 */
+.time-v6.off {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 12px;
+    font-size: 1.15rem;
+    color: white;
+    background: #222;
+    border-radius: 6px;
+}
+
+.off-note {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.6;
+    color: #333;
+}
+
+.off-note span {
+    display: inline-block;
+}
+
 .m-footer-v6 {
     padding: 15px;
     text-align: center;
