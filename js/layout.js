@@ -2,7 +2,7 @@
 // 用法：<head> 裡載入這個檔案，頁面上寫 <site-header active="roster"></site-header> 和 <site-footer></site-footer>
 // active 是要亮起來的選單：home / history / stadium / roster / cheer，不寫就都不亮
 (() => {
-const SEASON = 2026;   // 換球季時改這裡，所有頁面的頁尾會一起更新
+const SEASON = 2027;   // 換球季時改這裡，所有頁面的頁尾會一起更新
 
 // 由這個檔案的位置推算網站根目錄，所以放在哪一層資料夾的頁面都能用
 const ROOT = new URL('..', document.currentScript.src).href;
