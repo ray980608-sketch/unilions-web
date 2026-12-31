@@ -144,7 +144,7 @@ def merge_schedule(schedule, official, season):
 
 
 # ---------- 戰績 ----------
-def merge_standings(standings, rows, official_log, state, season, today):
+def merge_standings(standings, rows, official_log, state, season, today, game_day=False):
     """官網只有全年度戰績，上下半季在這裡拆開。回傳 (新戰績, 需要人確認的事)"""
     rows = {r['record_team_code']: r for r in rows
             if str(r['record_year']) == str(season) and r['record_group'] == 'A'}
@@ -167,7 +167,9 @@ def merge_standings(standings, rows, official_log, state, season, today):
 
     if state.get('season') != season:
         state.update(season=season, firstHalf={}, firstHalfDate='')
-    if day <= second:
+    # 下半季第一天：每日更新在開打前先記好，比賽開始後就不能再改記錄
+    after = day > second or (day == second and game_day)
+    if not after:
         state['firstHalf'] = {code: list(full[code]) for code in TEAMS}
         state['firstHalfDate'] = day
     elif not state['firstHalf'] or state['firstHalfDate'] < (
@@ -176,7 +178,7 @@ def merge_standings(standings, rows, official_log, state, season, today):
 
     first = {code: list(state['firstHalf'][code]) for code in TEAMS}
     names = {team[0]: code for code, team in TEAMS.items()}
-    if day > second:
+    if after:
         for g in regular:  # 下半季才補打的上半季比賽，算回上半季
             if number(g) <= FIRST_HALF_LAST_ID and g['date'] >= second and 'homeScore' in g:
                 h, a = g['homeScore'], g['awayScore']
@@ -231,8 +233,8 @@ def dump(data):
     return json.dumps(data, ensure_ascii=False, indent=4) + '\n'
 
 
-def run(fetch, today, root=ROOT, log=print):
-    """執行一次更新。回傳 (要通知的事, 錯誤)"""
+def run(fetch, today, root=ROOT, log=print, game_day=False):
+    """執行一次更新。回傳 (要通知的事, 錯誤)。game_day：比賽日每 10 分鐘用，只讀當月賽程和戰績"""
     load = lambda name: json.loads((root / 'data' / name).read_text(encoding='utf-8'))
     schedule, standings = load('schedule.json'), load('standings.json')
     state_file = root / 'data' / 'auto-state.json'
@@ -243,7 +245,7 @@ def run(fetch, today, root=ROOT, log=print):
 
     try:
         official = []
-        for month in months_to_read(today, season, schedule):
+        for month in [today.month] if game_day else months_to_read(today, season, schedule):
             official += filter(None, map(parse_game, fetch('/schedule', date=f'{season}/{month}/1')['games']))
         official = [o for o in official if o['date'].startswith(str(season))]
         merged, changes = merge_schedule(schedule, official, season)
@@ -257,11 +259,11 @@ def run(fetch, today, root=ROOT, log=print):
 
     if not errors:  # 上下半季要靠賽程計算，賽程沒更新成功就先不動戰績
         try:
-            merged, todo = merge_standings(standings, fetch('/')['teams'], schedule, state, season, today)
+            merged, todo = merge_standings(standings, fetch('/')['teams'], schedule, state, season, today, game_day)
             if merged != standings:
                 log('戰績已更新')
                 (root / 'data' / 'standings.json').write_text(dump_standings(merged), encoding='utf-8', newline='\n')
-            for text in todo:  # 同一件事一季只通知一次
+            for text in [] if game_day else todo:  # 通知留給每日更新；同一件事一季只通知一次
                 if state.get('noticed') != [season, text]:
                     state['noticed'] = [season, text]
                     notices.append(text)
@@ -269,6 +271,8 @@ def run(fetch, today, root=ROOT, log=print):
             errors.append(f'戰績：{error!r}')
 
     try:
+        if game_day:
+            return notices, errors  # 名單由每日更新負責
         state['roster'], changes = compare_roster(state.get('roster'), fetch('/about/player')['players'])
         if changes:
             notices.append('**官網球員名單有變動**\n' + '\n'.join(f'- {c}' for c in changes)
@@ -286,7 +290,9 @@ def run(fetch, today, root=ROOT, log=print):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    notices, errors = run(fetch, datetime.now(TAIPEI).date())
+    game_day = '--game-day' in sys.argv
+    # 比賽日打過午夜，還是讀前一天的比賽
+    notices, errors = run(fetch, (datetime.now(TAIPEI) - timedelta(hours=3 * game_day)).date(), game_day=game_day)
     if notices:
         print('\n\n'.join(notices))
         if len(sys.argv) > 1:  # 通知內容寫到檔案，由 workflow 開 issue

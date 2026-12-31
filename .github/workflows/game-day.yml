@@ -1,0 +1,67 @@
+name: 比賽日更新
+
+# 有比賽的日子，從開賽前 5 小時起每 10 分鐘讀一次統一獅官網，更新延賽、比分和戰績。
+# 沒有比賽時，每次執行幾秒就結束，不會去讀官網。
+on:
+  schedule:
+    # 台灣時間 09:43～21:43 每小時一次（2～11 月）。GitHub 常會晚好幾個小時，所以多排幾次，有一次趕上就會一路盯到比賽結束
+    - cron: '43 1-13 * 2-11 *'
+  workflow_dispatch: # 可以手動執行；盯太久時也會自己接續下一輪
+  push: # 修改這個程式時，馬上跑一次確認沒壞
+    branches: [main]
+    paths: [scripts/**, .github/workflows/game-day.yml]
+
+permissions:
+  contents: write
+  pages: write
+  actions: write # 接續下一輪用
+
+concurrency:
+  group: game-day # 同時間只會有一個在盯
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 盯到比賽結束
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          deadline=$((SECONDS + 330 * 60)) # GitHub 一次最多跑 6 小時
+          failed=0
+          state=$(python3 scripts/game_day.py) # 判斷程式出錯時會直接失敗，不會當成沒比賽
+          while [ "$state" = watch ]; do
+            if [ $SECONDS -gt $deadline ]; then
+              echo "時間快到了，接續下一輪"
+              gh workflow run game-day.yml --ref main
+              exit 0
+            fi
+            TZ=Asia/Taipei date '+%H:%M 讀取官網'
+            if python3 scripts/update_data.py --game-day; then failed=0; else failed=$((failed + 1)); fi
+            # 連續 6 次（約一小時）讀不到才算失敗，GitHub 會寄信
+            if [ $failed -ge 6 ]; then exit 1; fi
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -qm "自動更新賽程與戰績"
+              if git push -q origin HEAD:main; then
+                # 用自動程式上傳時，GitHub Pages 不會自己重新發布，要另外通知
+                gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+              else
+                echo "剛好有別的更新，下一次再試"
+              fi
+            fi
+            state=$(python3 scripts/game_day.py)
+            [ "$state" = watch ] || break
+            sleep 600
+            # 換成 GitHub 上最新的內容再讀下一次，不會蓋掉別人的修改
+            git fetch -q origin main && git reset -q --hard origin/main
+            state=$(python3 scripts/game_day.py)
+          done
+          echo "今天沒有要盯的比賽，或已經更新完"

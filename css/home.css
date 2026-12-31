@@ -352,6 +352,10 @@
     margin-top: 10px;
 }
 
+.vs-v6 {
+    text-align: center;
+}
+
 .vs-txt-v6 {
     font-size: 30px;
     font-weight: 900;
@@ -360,7 +364,18 @@
     display: block;
 }
 
+.vs-txt-v6.score {
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+/* 有比分時隊徽小一點，兩位數的比分才放得下 */
+.m-content-v6:has(.score) .m-logo-v6 {
+    height: 74px;
+}
+
 .time-v6 {
+    white-space: nowrap;
     font-size: 1rem;
     font-weight: bold;
     color: #ff6600;

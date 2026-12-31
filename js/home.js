@@ -19,6 +19,7 @@ const OFF_NOTES = { 延賽: '<span>今日比賽延賽，</span><span>補賽時�
 
 function gameCardHTML(title, game) {
     const offNote = OFF_NOTES[game.status];
+    const final = game.homeScore !== undefined;
     return `
         <h2 class="section-title underline">${title}</h2>
         <div class="matchup-ticket-v6">
@@ -32,8 +33,8 @@ function gameCardHTML(title, game) {
                     <span class="side-v6">AWAY</span>
                 </div>
                 <div class="vs-v6">
-                    <span class="vs-txt-v6">VS</span>
-                    <span class="time-v6${offNote ? ' off' : ''}">${offNote ? game.status : game.time}</span>
+                    <span class="vs-txt-v6${final ? ' score' : ''}">${final ? `${game.awayScore} : ${game.homeScore}` : 'VS'}</span>
+                    <span class="time-v6${offNote ? ' off' : ''}">${offNote ? game.status : final ? '比賽結束' : game.time}</span>
                 </div>
                 <div class="team-v6">
                     <img src="${game.homeLogo}" class="m-logo-v6">
