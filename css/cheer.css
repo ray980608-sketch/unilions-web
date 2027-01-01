@@ -213,9 +213,31 @@ a.leader-card {
         font-size: 0.9rem;
     }
 
+    /* 投手組曲自己一排，播放中的影片也放大成一排 */
+    .video-grid.compact .video-card.medley,
     .video-grid.compact .video-card:has(iframe) {
         grid-column: 1 / -1;
     }
+}
+
+/* 球員應援曲：人多，電腦和平板一排四個 */
+@media (min-width: 769px) {
+    .video-grid.players {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px 24px;
+    }
+}
+
+.medley-list {
+    margin: 0;
+    padding: 0 10px 12px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #bbb;
+}
+
+.medley-list span {
+    display: inline-block;
 }
 
 @media (max-width: 768px) {
