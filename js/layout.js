@@ -27,7 +27,7 @@ const FOOTER = [
     ] },
     { title: '球迷資源', links: [
         ['ibon 售票系統', 'https://ticket.ibon.com.tw/Index/Sport'],
-        ['萊恩酷官網', 'https://lioncrew.uni-lions.com.tw/'],
+        ['統一獅官方網站', 'https://www.uni-lions.com.tw/'],
         ['CPBL 官網', 'https://www.cpbl.com.tw/'],
         ['資料來源', 'credits.html', true]
     ] }
